@@ -65,3 +65,4 @@ open site/index.html
 ## 扩充
 
 新增一个榜单：在 `config/weights.json` 的 `boards` 里加一条，在 `scripts/sources.py` 的 `FETCHERS` 里注册同名 key 的抓取器即可，计算与渲染不用改。
+<!-- build 20261211T034453Z -->
