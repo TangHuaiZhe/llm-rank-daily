@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "generated_at": "2026-12-11T03:38:12+00:00",
+  "generated_at": "2026-12-11T03:39:54+00:00",
   "weights": {
     "agent": 0.35,
     "intel": 0.35,
@@ -23,7 +23,7 @@
       "status": "ok",
       "source": "https://17nas.com/llm-leaderboard.php",
       "via": "mirror",
-      "fetched_at": "2026-12-11T03:38:02+00:00",
+      "fetched_at": "2026-12-11T03:39:44+00:00",
       "items": [
         {
           "rank": 1,
@@ -124,7 +124,7 @@
       "status": "ok",
       "source": "https://llmbenchmark.ai/rankings/intelligence",
       "via": "mirror",
-      "fetched_at": "2026-12-11T03:38:02+00:00",
+      "fetched_at": "2026-12-11T03:39:45+00:00",
       "items": [
         {
           "rank": 1,
@@ -315,7 +315,7 @@
       "status": "ok",
       "source": "https://openrouter.ai/rankings.md",
       "via": "official",
-      "fetched_at": "2026-12-11T03:38:03+00:00",
+      "fetched_at": "2026-12-11T03:39:45+00:00",
       "items": [
         {
           "rank": 1,
@@ -386,7 +386,7 @@
       "status": "ok",
       "source": "https://www.superclueai.com/generalpage",
       "via": "official",
-      "fetched_at": "2026-12-11T03:38:12+00:00",
+      "fetched_at": "2026-12-11T03:39:54+00:00",
       "items": [
         {
           "rank": 1,
