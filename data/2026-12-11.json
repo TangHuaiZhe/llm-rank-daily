@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "generated_at": "2026-12-11T03:32:48+00:00",
+  "generated_at": "2026-12-11T03:34:17+00:00",
   "weights": {
     "agent": 0.35,
     "intel": 0.35,
@@ -23,7 +23,7 @@
       "status": "ok",
       "source": "https://17nas.com/llm-leaderboard.php",
       "via": "mirror",
-      "fetched_at": "2026-12-11T03:32:20+00:00",
+      "fetched_at": "2026-12-11T03:34:06+00:00",
       "items": [
         {
           "rank": 1,
@@ -109,7 +109,7 @@
       "status": "ok",
       "source": "https://llmbenchmark.ai/rankings/intelligence",
       "via": "mirror",
-      "fetched_at": "2026-12-11T03:32:21+00:00",
+      "fetched_at": "2026-12-11T03:34:07+00:00",
       "items": [
         {
           "rank": 1,
@@ -270,7 +270,7 @@
       "status": "ok",
       "source": "https://openrouter.ai/rankings.md",
       "via": "official",
-      "fetched_at": "2026-12-11T03:32:23+00:00",
+      "fetched_at": "2026-12-11T03:34:07+00:00",
       "items": [
         {
           "rank": 1,
@@ -326,15 +326,99 @@
     },
     "zh": {
       "name": "SuperCLUE 中文综合",
-      "ok": false,
+      "ok": true,
       "stale": false,
-      "status": "down",
+      "status": "ok",
       "source": "https://www.superclueai.com/generalpage",
       "via": "official",
-      "fetched_at": null,
-      "stale_from": null,
-      "error": "BrowserType.launch: Executable doesn't exist at /opt/vm/preinstall/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run",
-      "items": []
+      "fetched_at": "2026-12-11T03:34:17+00:00",
+      "items": [
+        {
+          "rank": 1,
+          "model": "Qwen4-Max",
+          "value": 61.61
+        },
+        {
+          "rank": 2,
+          "model": "Kimi-K3.1-Pro",
+          "value": 61.46
+        },
+        {
+          "rank": 3,
+          "model": "Hy4",
+          "value": 61.01
+        },
+        {
+          "rank": 4,
+          "model": "DeepSeek-V4.1-Flash-1017",
+          "value": 58.95
+        },
+        {
+          "rank": 5,
+          "model": "GLM-5.3",
+          "value": 50.66
+        },
+        {
+          "rank": 6,
+          "model": "GLM-5.3-Flash",
+          "value": 47.18
+        },
+        {
+          "rank": 7,
+          "model": "Qwen3.8-Max-0902",
+          "value": 43.22
+        },
+        {
+          "rank": 7,
+          "model": "Hy4-Preview",
+          "value": 42.96
+        },
+        {
+          "rank": 8,
+          "model": "Doubao-Seed-2.1-Pro-260915",
+          "value": 42.06
+        },
+        {
+          "rank": 8,
+          "model": "MiniMax",
+          "value": 41.35
+        },
+        {
+          "rank": 8,
+          "model": "Step-5-Preview",
+          "value": 41.23
+        },
+        {
+          "rank": 8,
+          "model": "MiniMax-M3",
+          "value": 41.17
+        },
+        {
+          "rank": 9,
+          "model": "Qwen3.8-Flash",
+          "value": 39.81
+        },
+        {
+          "rank": 9,
+          "model": "LongCat-2.5-Preview",
+          "value": 39.59
+        },
+        {
+          "rank": 10,
+          "model": "MiMo-V2.6-Flash",
+          "value": 36.4
+        },
+        {
+          "rank": 11,
+          "model": "Spark-X2.6",
+          "value": 35.39
+        },
+        {
+          "rank": 12,
+          "model": "MiMo-V2.6-Pro",
+          "value": 34.57
+        }
+      ]
     }
   },
   "ranking": [
@@ -542,6 +626,35 @@
       "rank": 7
     },
     {
+      "model": "GLM 5.3 Flash",
+      "vendor": "Zhipu AI",
+      "score": 60.5,
+      "coverage": 2,
+      "dims": {
+        "agent": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "intel": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "usage": {
+          "rank": 2,
+          "score": 95.0,
+          "value": 13.8
+        },
+        "zh": {
+          "rank": 6,
+          "score": 75.0,
+          "value": 47.18
+        }
+      },
+      "rank": 8
+    },
+    {
       "model": "GPT-6.2 Sol",
       "vendor": "OpenAI",
       "score": 57.0,
@@ -561,35 +674,6 @@
           "rank": null,
           "score": 50,
           "value": null
-        },
-        "zh": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        }
-      },
-      "rank": 8
-    },
-    {
-      "model": "GLM 5.3 Flash",
-      "vendor": "Zhipu AI",
-      "score": 56.8,
-      "coverage": 1,
-      "dims": {
-        "agent": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "intel": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "usage": {
-          "rank": 2,
-          "score": 95.0,
-          "value": 13.8
         },
         "zh": {
           "rank": null,
@@ -687,6 +771,35 @@
       "rank": 12
     },
     {
+      "model": "GLM-5.3",
+      "vendor": "Zhipu AI",
+      "score": 54.5,
+      "coverage": 1,
+      "dims": {
+        "agent": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "intel": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "usage": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "zh": {
+          "rank": 5,
+          "score": 80.0,
+          "value": 50.66
+        }
+      },
+      "rank": 13
+    },
+    {
       "model": "GPT-6 Luna",
       "vendor": "OpenAI",
       "score": 54.5,
@@ -713,7 +826,7 @@
           "value": null
         }
       },
-      "rank": 13
+      "rank": 14
     },
     {
       "model": "Hy4 flash",
@@ -742,7 +855,7 @@
           "value": null
         }
       },
-      "rank": 14
+      "rank": 15
     },
     {
       "model": "Claude Fable 5.1",
@@ -771,10 +884,97 @@
           "value": null
         }
       },
-      "rank": 15
+      "rank": 16
     },
     {
-      "model": "MiniMax M3.1 Flash",
+      "model": "Qwen3.8-Max-0902",
+      "vendor": "Alibaba",
+      "score": 53.0,
+      "coverage": 1,
+      "dims": {
+        "agent": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "intel": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "usage": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "zh": {
+          "rank": 7,
+          "score": 70.0,
+          "value": 43.22
+        }
+      },
+      "rank": 17
+    },
+    {
+      "model": "Kimi K3.1 Pro",
+      "vendor": "Moonshot AI",
+      "score": 52.8,
+      "coverage": 3,
+      "dims": {
+        "agent": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "intel": {
+          "rank": 15,
+          "score": 30.0,
+          "value": 47.0
+        },
+        "usage": {
+          "rank": 7,
+          "score": 70.0,
+          "value": 7.4
+        },
+        "zh": {
+          "rank": 2,
+          "score": 95.0,
+          "value": 61.46
+        }
+      },
+      "rank": 18
+    },
+    {
+      "model": "Doubao-Seed-2.1-Pro-260915",
+      "vendor": "ByteDance",
+      "score": 52.2,
+      "coverage": 1,
+      "dims": {
+        "agent": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "intel": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "usage": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "zh": {
+          "rank": 8,
+          "score": 65.0,
+          "value": 42.06
+        }
+      },
+      "rank": 19
+    },
+    {
+      "model": "MiniMax",
       "vendor": "MiniMax",
       "score": 52.2,
       "coverage": 1,
@@ -790,134 +990,18 @@
           "value": null
         },
         "usage": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "zh": {
           "rank": 8,
           "score": 65.0,
-          "value": 4.5
-        },
-        "zh": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        }
-      },
-      "rank": 16
-    },
-    {
-      "model": "Nemotron 3 Ultra (free)",
-      "vendor": "NVIDIA",
-      "score": 51.5,
-      "coverage": 1,
-      "dims": {
-        "agent": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "intel": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "usage": {
-          "rank": 9,
-          "score": 60.0,
-          "value": 4.3
-        },
-        "zh": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        }
-      },
-      "rank": 17
-    },
-    {
-      "model": "Muse Ember 1.1 (free)",
-      "vendor": "Meta",
-      "score": 50.8,
-      "coverage": 1,
-      "dims": {
-        "agent": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "intel": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "usage": {
-          "rank": 10,
-          "score": 55.0,
-          "value": 4.3
-        },
-        "zh": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        }
-      },
-      "rank": 18
-    },
-    {
-      "model": "GPT-6.1 Terra",
-      "vendor": "OpenAI",
-      "score": 48.2,
-      "coverage": 2,
-      "dims": {
-        "agent": {
-          "rank": 11,
-          "score": 50.0,
-          "value": 1236.0
-        },
-        "intel": {
-          "rank": 12,
-          "score": 45.0,
-          "value": 51.0
-        },
-        "usage": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "zh": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        }
-      },
-      "rank": 19
-    },
-    {
-      "model": "Gemini 4 Argon",
-      "vendor": "Google",
-      "score": 46.5,
-      "coverage": 2,
-      "dims": {
-        "agent": {
-          "rank": 13,
-          "score": 40.0,
-          "value": 1230.0
-        },
-        "intel": {
-          "rank": 11,
-          "score": 50.0,
-          "value": 51.0
-        },
-        "usage": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "zh": {
-          "rank": null,
-          "score": 50,
-          "value": null
+          "value": 41.35
         }
       },
       "rank": 20
     }
   ],
-  "ranking_all_count": 37
+  "ranking_all_count": 47
 }
