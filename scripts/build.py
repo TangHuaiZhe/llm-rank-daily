@@ -148,7 +148,7 @@ def render_index(today: dict, prev: dict | None) -> str:
 
 <footer>
   <p>数据来源：LMArena 智能体竞技场（经第三方镜像）、Artificial Analysis 智能指数（经第三方镜像）、OpenRouter 真实用量、SuperCLUE 中文综合。各站数据更新时间不同，以页面标注为准；本页仅为公开数据的聚合复算，不构成任何评测结论。</p>
-  <p>每日 UTC 00:30（北京时间 08:30）自动构建。GitHub Actions 定时任务可能有数分钟排队延迟。</p>
+  <p>每日 UTC 00:10（北京时间 08:10）自动构建，08:30 推送当日摘要。GitHub Actions 定时任务可能有数分钟排队延迟。</p>
 </footer>
 </div></body></html>"""
 
