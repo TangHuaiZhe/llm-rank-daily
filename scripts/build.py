@@ -78,7 +78,7 @@ def key_points(today: dict, prev: dict | None) -> list[str]:
     if widest["coverage"] >= 4:
         pts.append(f"<b>{widest['model']}</b> 在 {widest['coverage']}/{len(BOARDS)} 个榜单同时进入前列，是覆盖最广的模型，说明它在能力、人气和中文场景上都没有短板。")
     else:
-        pts.append("本期没有模型能在 4 个以上榜单同时进前列，各榜偏好分歧明显，看单一榜单容易误判。")
+        pts.append(f"本期没有模型能在全部 {len(BOARDS)} 个榜单同时进入前列，各榜偏好分歧明显，只看单一榜单容易误判。")
 
     if prev and prev.get("ranking"):
         pr = {r["model"]: r for r in prev["ranking"]}
@@ -144,10 +144,10 @@ def render_index(today: dict, prev: dict | None) -> str:
 
 <h2>算法</h2>
 <p class="note">权重：{weight_line}。每榜第 1 名记 100 分、每降一位 −5 分、最低 0 分；某模型未进入某榜时该维度按中性分 50 计，不剔除权重，避免「只在一个榜上靠前」被高估。综合分 = {len(BOARDS)} 个维度加权和。表格中的数字是该维度在榜内的<b>位次</b>，破折号表示未上榜。</p>
-<p class="note">源码与权重配置：<code>{CONF.get('repo', 'github.com/<you>/llm-rank-daily')}</code></p>
+<p class="note">源码与权重配置：<a href="https://github.com/TangHuaiZhe/llm-rank-daily">github.com/TangHuaiZhe/llm-rank-daily</a></p>
 
 <footer>
-  <p>数据来源：LMArena 文本/智能体竞技场、Artificial Analysis 智能指数、OpenRouter 真实用量、SuperCLUE 中文综合。各站数据更新时间不同，以页面标注为准；本页仅为公开数据的聚合复算，不构成任何评测结论。</p>
+  <p>数据来源：LMArena 智能体竞技场（经第三方镜像）、Artificial Analysis 智能指数（经第三方镜像）、OpenRouter 真实用量、SuperCLUE 中文综合。各站数据更新时间不同，以页面标注为准；本页仅为公开数据的聚合复算，不构成任何评测结论。</p>
   <p>每日 UTC 00:30（北京时间 08:30）自动构建。GitHub Actions 定时任务可能有数分钟排队延迟。</p>
 </footer>
 </div></body></html>"""
