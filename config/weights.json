@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "updated": "2026-12-11",
+  "boards": [
+    {
+      "key": "agent",
+      "name": "LMArena 智能体竞技场",
+      "weight": 0.3,
+      "url": "https://lmarena.ai/leaderboard/agent",
+      "note": "真实 agent 会话中的净改进分"
+    },
+    {
+      "key": "intel",
+      "name": "AA 智能指数",
+      "weight": 0.3,
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "note": "Artificial Analysis Intelligence Index，9 项客观评测合成"
+    },
+    {
+      "key": "text",
+      "name": "LMArena 文本竞技场",
+      "weight": 0.2,
+      "url": "https://lmarena.ai/leaderboard/text",
+      "note": "人类盲测偏好 Elo"
+    },
+    {
+      "key": "usage",
+      "name": "OpenRouter 真实用量",
+      "weight": 0.1,
+      "url": "https://openrouter.ai/rankings",
+      "note": "周处理 token 量，反映真实采用"
+    },
+    {
+      "key": "zh",
+      "name": "SuperCLUE 中文综合",
+      "weight": 0.1,
+      "url": "https://www.superclueai.com/generalpage",
+      "note": "中文场景综合分，含国际模型参照"
+    }
+  ],
+  "score_rule": {
+    "top_score": 100,
+    "step": 5,
+    "missing": 50,
+    "min": 0,
+    "max": 100,
+    "description": "榜内第 1 名记 100 分，每降一位减 step 分；未上榜维度按 missing 中性分计，避免只上一榜的模型被高估"
+  },
+  "display_limit": 20,
+  "min_coverage": 1
+}

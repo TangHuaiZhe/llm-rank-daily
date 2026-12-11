@@ -1,0 +1,66 @@
+# 大模型能力日报
+
+每天北京时间 08:30，抓取公开榜单、按固定权重合成一份大模型能力排名，构建成静态页发布到 GitHub Pages。每个工作日留一份 JSON 快照，可回溯、可复算。
+
+> 这不是又一个"模型排行榜"，而是**多个榜单的加权复算**：单看任何一个榜都会被它的评测口径牵着走，这里把能力、偏好、真实用量和中文场景放在一起看。
+
+## 页面
+
+- `index.html`：今日综合排名 + 数据源状态 + 算法说明
+- `history.html`：每日快照与近期综合分趋势
+
+## 参与合成的榜单
+
+| key | 榜单 | 权重 | 它回答的问题 |
+|---|---|---|---|
+| `agent` | LMArena 智能体竞技场 | 30% | 真实 agent 会话里谁更能把事做完 |
+| `intel` | Artificial Analysis 智能指数 | 30% | 客观评测下谁最聪明 |
+| `text` | LMArena 文本竞技场 | 20% | 人类盲测更喜欢谁 |
+| `usage` | OpenRouter 真实用量 | 10% | 开发者实际在用什么 |
+| `zh` | SuperCLUE 中文综合 | 10% | 中文场景谁更强 |
+
+权重写在 `config/weights.json`，改完提交即生效，历史快照按当时权重计算。
+
+## 计分规则
+
+- 榜内第 1 名记 100 分，每降一位减 5 分，最低 0 分；
+- 某模型未进入某榜 ⇒ 该维度按**中性分 50** 计，不剔除权重。这样"只在一个榜上很靠前"的模型不会因为权重被重新归一而被高估；
+- 综合分 = 五个维度的加权平均；
+- 页面上展示的是各维度的**位次**，破折号代表未上榜。
+
+## 目录
+
+```
+config/weights.json   权重与榜单元信息
+scripts/sources.py    各榜抓取器（官方 → 镜像 → 聚合站，逐级回退）
+scripts/fetch.py      抓取调度，落 raw/<date>/<board>.json
+scripts/compute.py    归一化 + 加权，落 data/<date>.json
+scripts/build.py      渲染 site/
+data/<date>.json      每日快照（提交进仓库，是唯一事实来源）
+.github/workflows/daily.yml
+```
+
+## 本地跑
+
+```bash
+pip install -r requirements.txt
+python -m playwright install chromium
+
+python scripts/fetch.py      # 抓取，失败不中断
+python scripts/compute.py    # 计算综合分
+python scripts/build.py      # 生成 site/
+open site/index.html
+```
+
+只想改算法不重抓数据：直接跑 `compute.py` + `build.py`。
+
+## 几个已知限制
+
+- **定时不准**：GitHub Actions 的 `schedule` 高峰期排队，晚 5–30 分钟很常见，偶尔漏跑。适合"每天一份"，不适合卡点。
+- **60 天停用**：仓库连续 60 天无活动，定时工作流会被自动禁用。这里每天都会提交快照，正常不会触发；长期不跑需要手动 re-enable。
+- **反爬**：LMArena 与 Artificial Analysis 有 Cloudflare 保护，GitHub 公有 runner 的 IP 也可能被拦。抓取器按"官方 → 镜像 → 聚合站"回退，全失败则沿用上一份数据并在页面标注，**不做任何估算补值**。
+- **聚合源滞后**：回退到第三方聚合站时，数值可能比官方晚几小时到一天，页面 `via` 会标 `aggregator`。
+
+## 扩充
+
+新增一个榜单：在 `config/weights.json` 的 `boards` 里加一条，在 `scripts/sources.py` 的 `FETCHERS` 里注册同名 key 的抓取器即可，计算与渲染不用改。
