@@ -1,11 +1,12 @@
 """各榜单抓取器。
 
-每个抓取器返回 (items, meta)：
+返回 (items, meta)：
   items: [{"rank": 1, "model": "Claude Fable 5.2", "value": 1432.0}, ...]
   meta:  {"source": "...", "via": "official|mirror|aggregator"}
 
-抓取策略按顺序尝试，任一成功即返回；全部失败抛 SourceUnavailable。
-站点结构与反爬随时可能变，失败是预期内的，由上层决定沿用昨日数据。
+重要现实：LMArena 与 Artificial Analysis 对 GitHub Actions 的机房 IP 直接
+做 Cloudflare 封禁（返回约 685 字节的 blocked 页），抓不到 DOM，换 UA 或上
+浏览器都无效。因此这两家一律走第三方镜像，官方地址仅作兜底保留。
 """
 from __future__ import annotations
 
@@ -21,83 +22,221 @@ UA = (
 )
 TIMEOUT = int(os.environ.get("FETCH_TIMEOUT", "25"))
 
+VENDOR_WORDS = [
+    "Thinking Machines", "Moonshot AI", "Zhipu AI", "Google DeepMind", "Amazon", "Anthropic", "OpenAI",
+    "Google", "Meta", "DeepSeek", "Alibaba", "Tencent", "MiniMax", "xAI", "Mistral", "NVIDIA", "Baidu",
+    "Xiaomi", "Cohere", "Microsoft", "IBM", "Upstage", "ByteDance", "StepFun", "InclusionAI", "Z.ai",
+]
+
 
 class SourceUnavailable(RuntimeError):
     pass
 
 
-def _get(url: str) -> str:
-    resp = requests.get(url, headers={"User-Agent": UA, "Accept-Language": "en,zh-CN;q=0.8"}, timeout=TIMEOUT)
-    if resp.status_code != 200:
-        raise SourceUnavailable(f"HTTP {resp.status_code} @ {url}")
-    return resp.text
+def _get(url: str, attempts: int = 3) -> str:
+    last = ""
+    for i in range(attempts):
+        try:
+            resp = requests.get(url, headers={"User-Agent": UA, "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8"},
+                                timeout=TIMEOUT + i * 15)
+            if resp.status_code != 200:
+                last = f"HTTP {resp.status_code}"
+                continue
+            body = resp.text
+            if "you have been blocked" in body.lower() or len(body) < 2000:
+                last = "被反爬拦截或内容异常"
+                continue
+            return body
+        except Exception as exc:  # noqa: BLE001
+            last = f"{type(exc).__name__}: {exc}"
+            time.sleep(2 + i * 2)
+    raise SourceUnavailable(f"{last} @ {url}")
 
 
-def _pw_text(url: str, wait_for: str | None = None, extra_wait: float = 3.0) -> str:
-    """用 Playwright 渲染 SPA / 过 Cloudflare 的基础 JS 校验。"""
+def _pw_text(url: str, extra_wait: float = 5.0) -> str:
     try:
         from playwright.sync_api import sync_playwright
-    except ImportError as exc:  # pragma: no cover
+    except ImportError as exc:
         raise SourceUnavailable("playwright 未安装") from exc
-
     with sync_playwright() as p:
         browser = p.chromium.launch(args=["--disable-blink-features=AutomationControlled"])
-        ctx = browser.new_context(user_agent=UA, locale="en-US", viewport={"width": 1440, "height": 1200})
+        ctx = browser.new_context(user_agent=UA, locale="zh-CN", viewport={"width": 1440, "height": 1400})
         page = ctx.new_page()
         page.goto(url, timeout=TIMEOUT * 1000, wait_until="domcontentloaded")
-        if wait_for:
-            try:
-                page.wait_for_selector(wait_for, timeout=12000)
-            except Exception:
-                pass
         time.sleep(extra_wait)
         text = page.inner_text("body")
         browser.close()
+        if "you have been blocked" in text.lower():
+            raise SourceUnavailable(f"被 Cloudflare 拦截（IP 层） @ {url}")
         return text
 
 
-# ---------------------------------------------------------------- OpenRouter
+def _rows(html: str) -> list[list[str]]:
+    out = []
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", html, re.S):
+        cells = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", c)).strip()
+                 for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S)]
+        cells = [c for c in cells if c]
+        if len(cells) >= 2:
+            out.append(cells)
+    return out
+
+
+def _split_vendor(text: str) -> tuple[str, str]:
+    """'Claude Fable 5.2 Anthropic' → ('Claude Fable 5.2', 'Anthropic')"""
+    t = text.strip()
+    for v in VENDOR_WORDS:
+        if t.endswith(" " + v):
+            return t[: -len(v) - 1].strip(), v
+    return t, ""
+
+
+def _clean_name(name: str) -> str:
+    """去掉聚合站粘在模型名后的徽标，如 'Claude Opus 5.5 (High)Top Claude'、
+    'Gemini 3.7 Flash (High)Gemini 前 20 名里最便宜'。中英文模板都要覆盖。"""
+    s = name.strip()
+    s = re.split(r"[\u4e00-\u9fff]", s)[0]                       # 截掉中文徽标
+    s = re.split(r"\b(Top|Highest|Cheapest|Best|Fastest|New)\b", s)[0]  # 截掉英文徽标
+    s = re.sub(r"(Claude|Gemini|GPT|Qwen|DeepSeek|Kimi|GLM|Grok|Muse|Hy|Doubao|MiniMax|ERNIE|Step|"
+               r"Meta|Google|OpenAI|Anthropic|Tencent|Alibaba|Zhipu|Moonshot|Mistral|xAI)\s*$", "", s)
+    return s.strip()
+
+
+# ------------------------------------------------------------------ OpenRouter
 OR_LINE = re.compile(r"^\s*\d+\.\s*\[(.+?)\]\([^)]*\)\s*[—-]+\s*([\d.]+)\s*T\s+tokens?/week", re.M)
 
 
-def openrouter() -> tuple[list[dict], dict]:
-    """OpenRouter 提供 /rankings.md 镜像，优先用它，解析最稳。"""
+def openrouter():
+    md = _get("https://openrouter.ai/rankings.md")
+    hits = OR_LINE.findall(md)
+    if len(hits) < 5:
+        raise SourceUnavailable(f"OpenRouter markdown 解析不足（{len(hits)}）")
+    items = [{"rank": i + 1, "model": n.replace("\\", "").strip(), "value": float(t)}
+             for i, (n, t) in enumerate(hits)]
+    return items, {"source": "https://openrouter.ai/rankings.md", "via": "official"}
+
+
+# -------------------------------------------------------- AA 智能指数（镜像优先）
+def aa_intel():
     try:
-        md = _get("https://openrouter.ai/rankings.md")
-        hits = OR_LINE.findall(md)
-        if len(hits) >= 5:
-            items = [
-                {"rank": i + 1, "model": name.replace("\\", ""), "value": float(tok)}
-                for i, (name, tok) in enumerate(hits)
-            ]
-            return items, {"source": "https://openrouter.ai/rankings.md", "via": "official"}
+        html = _get("https://llmbenchmark.ai/rankings/intelligence")
+        items = []
+        for cells in _rows(html):
+            m = re.match(r"^(\d{1,2})$", cells[0])
+            if not m or len(cells) < 3:
+                continue
+            model, _ = _split_vendor(_clean_name(cells[1]))
+            score = re.match(r"^(\d{1,3}(?:\.\d)?)$", cells[2])
+            if not model or not score:
+                continue
+            val = float(score.group(1))
+            if val > 100:
+                continue
+            items.append({"rank": int(m.group(1)), "model": model, "value": val})
+        if len(items) >= 8:
+            return items[:30], {"source": "https://llmbenchmark.ai/rankings/intelligence", "via": "mirror"}
     except SourceUnavailable:
         pass
-    # 回退：HTML 里的 schema.org ItemList
-    html = _get("https://openrouter.ai/rankings")
-    m = re.search(r'"itemListElement":\[(.*?)\]', html, re.S)
-    if not m:
-        raise SourceUnavailable("OpenRouter 未找到榜单结构")
-    names = re.findall(r'"name":"([^"]+)","item":"[^"]+"', m.group(1))
-    if len(names) < 5:
-        raise SourceUnavailable("OpenRouter ItemList 解析为空")
-    items = [{"rank": i + 1, "model": n, "value": 0.0} for i, n in enumerate(names)]
-    return items, {"source": "https://openrouter.ai/rankings", "via": "official"}
+
+    html = _get("https://www.datalearner.com/leaderboards/external/aa-quality-index")
+    items = []
+    for cells in _rows(html):
+        if len(cells) < 3 or not re.search(r"[A-Za-z]", cells[0]):
+            continue
+        model = _clean_name(cells[0])
+        m = re.match(r"^(\d{1,2})$", cells[2])
+        if model and m:
+            items.append({"rank": len(items) + 1, "model": model, "value": float(m.group(1))})
+    if len(items) < 8:
+        raise SourceUnavailable("AA 智能指数两个镜像源均解析失败")
+    return items[:30], {"source": "https://www.datalearner.com/leaderboards/external/aa-quality-index", "via": "aggregator"}
+
+
+# ------------------------------------------------ LMArena 智能体竞技场（镜像优先）
+def lmarena_agent():
+    last = "未尝试"
+    for url in ("https://17nas.com/llm-leaderboard.php", "https://www.17nas.com/llm-leaderboard.php"):
+        try:
+            html = _get(url, attempts=4)
+            items = []
+            for cells in _rows(html):
+                m = re.match(r"^(\d{1,3})\s+(.+)$", cells[0])
+                val = re.match(r"^([\d,]{3,7})$", cells[1]) if len(cells) > 1 else None
+                if not m or not val:
+                    continue
+                items.append({"rank": int(m.group(1)), "model": _clean_name(m.group(2)),
+                              "value": float(val.group(1).replace(",", ""))})
+            if len(items) >= 8:
+                return items[:30], {"source": url, "via": "mirror"}
+            last = f"仅解析到 {len(items)} 行"
+        except SourceUnavailable as exc:
+            last = str(exc)
+
+    try:
+        text = _pw_text("https://lmarena.ai/leaderboard/agent")
+    except Exception as exc:  # noqa: BLE001
+        raise SourceUnavailable(f"Agent Arena 镜像与官方均不可用（镜像：{last}；官方：{type(exc).__name__}）")
+    items, lines = [], [s.strip() for s in text.splitlines() if s.strip()]
+    for i, line in enumerate(lines):
+        m = re.match(r"^(\d{1,3})\.\s*([\d,]{4})$", line)
+        if m and i + 2 < len(lines):
+            items.append({"rank": int(m.group(1)), "model": lines[i + 2],
+                          "value": float(m.group(2).replace(",", ""))})
+    if len(items) < 8:
+        raise SourceUnavailable(f"Agent Arena 官方与镜像均不可用（镜像：{last}；官方解析 {len(items)} 行）")
+    return items[:30], {"source": "https://lmarena.ai/leaderboard/agent", "via": "official"}
+
+
+# ------------------------------------- LMArena 写作竞技场（人类偏好，镜像优先）
+def lmarena_writing():
+    try:
+        html = _get("https://17nas.com/llm-writing-leaderboard.php")
+        items = []
+        for cells in _rows(html):
+            if len(cells) < 3 or not re.match(r"^\d{1,3}$", cells[2]):
+                continue
+            score = re.match(r"^(\d{3,4}(?:\.\d+)?)", cells[1])
+            if not score:
+                continue
+            name = _clean_name(cells[0])
+            if len(name) < 3:
+                continue
+            items.append({"rank": int(cells[2]), "model": name, "value": float(score.group(1))})
+        seen, dedup = set(), []
+        for it in sorted(items, key=lambda x: x["rank"]):
+            if it["model"] in seen:
+                continue
+            seen.add(it["model"])
+            dedup.append(it)
+        if len(dedup) >= 8:
+            for i, it in enumerate(dedup, 1):
+                it["rank"] = i
+            return dedup[:30], {"source": "https://17nas.com/llm-writing-leaderboard.php", "via": "mirror"}
+    except SourceUnavailable:
+        pass
+
+    text = _pw_text("https://lmarena.ai/leaderboard/text")
+    items, lines = [], [s.strip() for s in text.splitlines() if s.strip()]
+    for i, line in enumerate(lines):
+        m = re.match(r"^(\d{1,3})\.\s*([\d,]{4})$", line)
+        if m and i + 2 < len(lines):
+            items.append({"rank": int(m.group(1)), "model": lines[i + 2],
+                          "value": float(m.group(2).replace(",", ""))})
+    if len(items) < 8:
+        raise SourceUnavailable("写作竞技场镜像与 LMArena 官方均不可用")
+    return items[:30], {"source": "https://lmarena.ai/leaderboard/text", "via": "official"}
 
 
 # ------------------------------------------------------------------ SuperCLUE
-def superclue() -> tuple[list[dict], dict]:
-    """SPA，需要渲染后从表格里取。取「总得分」列，含国际模型参照。"""
+def superclue():
     if os.environ.get("USE_PLAYWRIGHT", "1") != "1":
         raise SourceUnavailable("Playwright 已禁用")
-    text = _pw_text("https://www.superclueai.com/generalpage", wait_for="table", extra_wait=4.0)
-
-    rows: list[dict] = []
+    text = _pw_text("https://www.superclueai.com/generalpage", extra_wait=6.0)
+    rows = []
     for line in text.splitlines():
         line = line.strip()
         if not line or len(line) > 120:
             continue
-        # 形如 "1 Qwen4-Max Alibaba Closed Source 2.4TB 71B 61.61 ..."
         m = re.match(r"^(\d{1,2})\s+(\S[^|]{2,40}?)\s{1,}(.+)$", line)
         if not m:
             continue
@@ -106,118 +245,14 @@ def superclue() -> tuple[list[dict], dict]:
             continue
         rows.append({"rank": int(m.group(1)), "model": m.group(2).strip(), "value": float(nums[0])})
     if len(rows) < 5:
-        raise SourceUnavailable("SuperCLUE 未解析到足够行")
+        raise SourceUnavailable(f"SuperCLUE 未解析到足够行（{len(rows)}）")
     return rows, {"source": "https://www.superclueai.com/generalpage", "via": "official"}
-
-
-# --------------------------------------------------------------- LMArena 文本
-LM_LINE = re.compile(r"^\s*(\d{1,3})\.\s*([\d,]{4})\s*$", re.M)
-LM_INLINE = re.compile(r"^\s*(\d{1,3})\.\s*(\d,\d{3})\s+(\S.{2,50})$", re.M)
-
-
-def lmarena_text() -> tuple[list[dict], dict]:
-    url = "https://lmarena.ai/leaderboard/text"
-    text = _pw_text(url, wait_for="table", extra_wait=5.0)
-
-    # 变体一：名次单独成行，Elo 紧随其后，模型名在下一行
-    lines = [s.strip() for s in text.splitlines() if s.strip()]
-    items: list[dict] = []
-    for i, line in enumerate(lines):
-        m = LM_LINE.match(line)
-        if not m:
-            continue
-        nxt = lines[i + 1] if i + 1 < len(lines) else ""
-        name = lines[i + 2] if i + 2 < len(lines) else ""
-        if re.match(r"^[\d,]+$", nxt) and len(name) >= 3:
-            items.append({"rank": int(m.group(1)), "model": name, "value": float(m.group(2).replace(",", ""))})
-    if len(items) < 8:
-        # 变体二：一行内 "1. 1,527 Gemini 4 Carbon"
-        items = [
-            {"rank": int(a), "model": c.strip(), "value": float(b.replace(",", ""))}
-            for a, b, c in LM_INLINE.findall(text)
-        ]
-    if len(items) < 8:
-        raise SourceUnavailable(f"LMArena 文本榜解析行数不足（{len(items)}）")
-    return items[:30], {"source": url, "via": "official"}
-
-
-# ------------------------------------------------------------ LMArena 智能体
-def lmarena_agent() -> tuple[list[dict], dict]:
-    try:
-        return lmarena_text_board("https://lmarena.ai/leaderboard/agent")
-    except SourceUnavailable:
-        pass
-    # 聚合站回退：17nas 同步了 Agent Arena Index
-    html = _get("https://17nas.com/llm-leaderboard.php")
-    rows = re.findall(r"<tr[^>]*>(.*?)</tr>", html, re.S)
-    items: list[dict] = []
-    for row in rows:
-        cells = [re.sub(r"<[^>]+>", "", c).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S)]
-        if len(cells) < 3:
-            continue
-        m = re.match(r"^(\d{1,2})\s*(.*)$", cells[0])
-        val = re.search(r"1,?\d{3}", " ".join(cells))
-        if not m or not val:
-            continue
-        items.append({"rank": int(m.group(1)), "model": m.group(2) or cells[1], "value": float(val.group(0).replace(",", ""))})
-    if len(items) < 8:
-        raise SourceUnavailable("Agent Arena 官方与聚合源均不可用")
-    return items[:30], {"source": "https://17nas.com/llm-leaderboard.php", "via": "aggregator"}
-
-
-def lmarena_text_board(url: str) -> tuple[list[dict], dict]:
-    text = _pw_text(url, wait_for="table", extra_wait=5.0)
-    lines = [s.strip() for s in text.splitlines() if s.strip()]
-    items: list[dict] = []
-    for i, line in enumerate(lines):
-        m = re.match(r"^(\d{1,3})\.\s*([\d,]{3,5})$", line)
-        if not m:
-            continue
-        name = lines[i + 2] if i + 2 < len(lines) else ""
-        if len(name) >= 3:
-            items.append({"rank": int(m.group(1)), "model": name, "value": float(m.group(2).replace(",", ""))})
-    if len(items) < 8:
-        raise SourceUnavailable(f"{url} 解析行数不足（{len(items)}）")
-    return items[:30], {"source": url, "via": "official"}
-
-
-# ------------------------------------------------------------------ AA 智能指数
-def aa_intel() -> tuple[list[dict], dict]:
-    """AA 站点 Cloudflare 较硬，先用聚合站（同为 AA 原始分数），再试官方。"""
-    try:
-        html = _get("https://www.datalearner.com/leaderboards/external/aa-quality-index")
-        rows = re.findall(r"<tr[^>]*>(.*?)</tr>", html, re.S)
-        items: list[dict] = []
-        for row in rows:
-            cells = [re.sub(r"<[^>]+>", "", c).strip() for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", row, re.S)]
-            if len(cells) < 3:
-                continue
-            model = next((c for c in cells if re.search(r"[A-Za-z]{2,}\s*[\d.]*", c) and len(c) < 60), None)
-            score = next((c for c in cells if re.fullmatch(r"\d{1,2}(\.\d)?", c)), None)
-            if model and score:
-                items.append({"rank": len(items) + 1, "model": model, "value": float(score)})
-        if len(items) >= 8:
-            return items, {"source": "https://www.datalearner.com/leaderboards/external/aa-quality-index", "via": "aggregator"}
-    except SourceUnavailable:
-        pass
-
-    if os.environ.get("USE_PLAYWRIGHT", "1") != "1":
-        raise SourceUnavailable("AA 官方需 Playwright，已禁用")
-    text = _pw_text("https://artificialanalysis.ai/leaderboards/models", wait_for="table", extra_wait=6.0)
-    items = []
-    for line in text.splitlines():
-        m = re.match(r"^(.{3,60}?)\s+(\d{1,2})\s+\$", line.strip())
-        if m:
-            items.append({"rank": len(items) + 1, "model": m.group(1).strip(), "value": float(m.group(2))})
-    if len(items) < 8:
-        raise SourceUnavailable("AA 官方榜解析行数不足")
-    return items[:30], {"source": "https://artificialanalysis.ai/leaderboards/models", "via": "official"}
 
 
 FETCHERS = {
     "agent": lmarena_agent,
     "intel": aa_intel,
-    "text": lmarena_text,
+    "text": lmarena_writing,
     "usage": openrouter,
     "zh": superclue,
 }

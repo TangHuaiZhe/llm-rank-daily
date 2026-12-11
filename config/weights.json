@@ -1,39 +1,33 @@
 {
-  "version": 1,
+  "version": 2,
   "updated": "2026-12-11",
+  "note": "原「LMArena 文本竞技场」维度已移除：lmarena.ai 对 GitHub Actions 机房 IP 做 Cloudflare 封禁，且未找到包含完整榜单的可靠镜像。权重按剩余四榜重新分配。",
   "boards": [
     {
       "key": "agent",
       "name": "LMArena 智能体竞技场",
-      "weight": 0.3,
-      "url": "https://lmarena.ai/leaderboard/agent",
-      "note": "真实 agent 会话中的净改进分"
+      "weight": 0.35,
+      "url": "https://17nas.com/llm-leaderboard.php",
+      "note": "真实 agent 会话中的净改进分，镜像自 LMArena Agent Arena Index"
     },
     {
       "key": "intel",
       "name": "AA 智能指数",
-      "weight": 0.3,
-      "url": "https://artificialanalysis.ai/leaderboards/models",
-      "note": "Artificial Analysis Intelligence Index，9 项客观评测合成"
-    },
-    {
-      "key": "text",
-      "name": "LMArena 文本竞技场",
-      "weight": 0.2,
-      "url": "https://lmarena.ai/leaderboard/text",
-      "note": "人类盲测偏好 Elo"
+      "weight": 0.35,
+      "url": "https://llmbenchmark.ai/rankings/intelligence",
+      "note": "Artificial Analysis Intelligence Index，9 项客观评测合成，镜像自 AA"
     },
     {
       "key": "usage",
       "name": "OpenRouter 真实用量",
-      "weight": 0.1,
-      "url": "https://openrouter.ai/rankings",
+      "weight": 0.15,
+      "url": "https://openrouter.ai/rankings.md",
       "note": "周处理 token 量，反映真实采用"
     },
     {
       "key": "zh",
       "name": "SuperCLUE 中文综合",
-      "weight": 0.1,
+      "weight": 0.15,
       "url": "https://www.superclueai.com/generalpage",
       "note": "中文场景综合分，含国际模型参照"
     }
@@ -46,6 +40,5 @@
     "max": 100,
     "description": "榜内第 1 名记 100 分，每降一位减 step 分；未上榜维度按 missing 中性分计，避免只上一榜的模型被高估"
   },
-  "display_limit": 20,
-  "min_coverage": 1
+  "display_limit": 20
 }

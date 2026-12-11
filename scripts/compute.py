@@ -38,7 +38,10 @@ def canon(name: str) -> str:
     s = re.sub(r"\s+by\s+[A-Za-z0-9 .\-]+$", "", s, flags=re.I)
     s = PAREN.sub("", s)
     s = DASH.sub(" ", s)
+    s = re.sub(r"更多成绩|默认回退|preview|exp\b", "", s, flags=re.I)
     s = re.sub(r"\s+", " ", s).strip().lower()
+    # 去掉聚合站粘连的推理档位后缀，如 "fable 5.2max" / "neonxhigh"
+    s = re.sub(r"(max|xhigh|high|medium|low|thinking|reasoning|non reasoning)$", "", s).strip()
     return s
 
 
@@ -89,7 +92,7 @@ def main() -> int:
         if ok:
             items = payload["items"]
             entry = {
-                "name": b["name"], "ok": True, "stale": False,
+                "name": b["name"], "ok": True, "stale": False, "status": "ok",
                 "source": payload.get("meta", {}).get("source", b["url"]),
                 "via": payload.get("meta", {}).get("via", "official"),
                 "fetched_at": payload.get("fetched_at"),
@@ -100,7 +103,8 @@ def main() -> int:
             fallback = (prev.get("boards") or {}).get(key) or {}
             items = fallback.get("items", [])
             entry = {
-                "name": b["name"], "ok": bool(items), "stale": True,
+                "name": b["name"], "ok": bool(items), "stale": bool(items),
+                "status": "stale" if items else "down",
                 "source": fallback.get("source", b["url"]),
                 "via": fallback.get("via", "official"),
                 "fetched_at": fallback.get("fetched_at"),
@@ -117,7 +121,9 @@ def main() -> int:
         for it in rank_lists[b["key"]]:
             key = canon(it["model"])
             if key and key not in display:
-                display[key] = re.sub(r"\s+", " ", it["model"].strip())
+                show = re.sub(r"\s*\((?:max|high|xhigh|medium|low|thinking|reasoning|non[- ]?reasoning)\)\s*$",
+                              "", it["model"].strip(), flags=re.I)
+                display[key] = re.sub(r"\s+", " ", show)
 
     ranking = []
     for key, name in display.items():
@@ -158,11 +164,13 @@ def main() -> int:
     with open(dst, "w", encoding="utf-8") as fh:
         json.dump(out, fh, ensure_ascii=False, indent=2)
 
-    stale = [b["key"] for b in BOARDS if boards_out[b["key"]]["stale"]]
+    stale = [k for k, v in boards_out.items() if v["status"] == "stale"]
+    down = [k for k, v in boards_out.items() if v["status"] == "down"]
     print(f"综合榜 {len(ranking)} 个模型 → {dst}")
     print("沿用旧数据：" + (", ".join(stale) if stale else "无"))
+    print("完全缺失：" + (", ".join(down) if down else "无"))
     for row in ranking[:10]:
-        print(f"  {row['rank']:>2}. {row['model']:<26} {row['score']:>5.1f}  覆盖 {row['coverage']}/5")
+        print(f"  {row['rank']:>2}. {row['model']:<26} {row['score']:>5.1f}  覆盖 {row['coverage']}/{len(BOARDS)}")
     return 0
 
 

@@ -1,12 +1,11 @@
 {
   "date": "2026-12-11",
-  "generated_at": "2026-12-11T03:23:09+00:00",
+  "generated_at": "2026-12-11T03:32:48+00:00",
   "weights": {
-    "agent": 0.3,
-    "intel": 0.3,
-    "text": 0.2,
-    "usage": 0.1,
-    "zh": 0.1
+    "agent": 0.35,
+    "intel": 0.35,
+    "usage": 0.15,
+    "zh": 0.15
   },
   "score_rule": {
     "top_score": 100,
@@ -21,9 +20,10 @@
       "name": "LMArena 智能体竞技场",
       "ok": true,
       "stale": false,
+      "status": "ok",
       "source": "https://17nas.com/llm-leaderboard.php",
-      "via": "aggregator",
-      "fetched_at": "2026-12-11T03:22:34+00:00",
+      "via": "mirror",
+      "fetched_at": "2026-12-11T03:32:20+00:00",
       "items": [
         {
           "rank": 1,
@@ -91,6 +91,11 @@
           "value": 1230.0
         },
         {
+          "rank": 14,
+          "model": "MiniMax-M4",
+          "value": 1206.0
+        },
+        {
           "rank": 15,
           "model": "Claude Sonnet 5.5 (High)",
           "value": 1204.0
@@ -101,410 +106,171 @@
       "name": "AA 智能指数",
       "ok": true,
       "stale": false,
-      "source": "https://www.datalearner.com/leaderboards/external/aa-quality-index",
-      "via": "aggregator",
-      "fetched_at": "2026-12-11T03:22:42+00:00",
+      "status": "ok",
+      "source": "https://llmbenchmark.ai/rankings/intelligence",
+      "via": "mirror",
+      "fetched_at": "2026-12-11T03:32:21+00:00",
       "items": [
         {
           "rank": 1,
-          "model": "Claude Fable 5.2max更多成绩",
+          "model": "Claude Fable 5.2",
           "value": 65.0
         },
         {
           "rank": 2,
-          "model": "GPT-6.2 Astramax更多成绩",
+          "model": "Gemini 4 Neon",
           "value": 62.0
         },
         {
           "rank": 3,
-          "model": "Gemini 4 Neonxhigh更多成绩",
+          "model": "GPT-6.2 Astra",
           "value": 62.0
         },
         {
           "rank": 4,
-          "model": "Gemini 4 Carbonhigh更多成绩",
-          "value": 4.0
-        },
-        {
-          "rank": 5,
-          "model": "Claude Opus 5.5max更多成绩",
-          "value": 5.0
-        },
-        {
-          "rank": 6,
-          "model": "GPT-6.2 Solmax更多成绩",
-          "value": 6.0
-        },
-        {
-          "rank": 7,
-          "model": "Claude Sonnet 5.5max更多成绩",
-          "value": 7.0
-        },
-        {
-          "rank": 8,
-          "model": "Gemini 4 Hydrogenxhigh更多成绩",
-          "value": 8.0
-        },
-        {
-          "rank": 9,
-          "model": "GPT-6.1 Terramax更多成绩",
-          "value": 9.0
-        },
-        {
-          "rank": 10,
-          "model": "Gemini 4 Argonhigh更多成绩",
-          "value": 9.0
-        },
-        {
-          "rank": 11,
-          "model": "Muse Wonder Fullmax更多成绩",
-          "value": 11.0
-        },
-        {
-          "rank": 12,
-          "model": "MiniMax M4max更多成绩",
-          "value": 12.0
-        },
-        {
-          "rank": 13,
-          "model": "Kimi K3.1 Pro更多成绩",
-          "value": 12.0
-        },
-        {
-          "rank": 14,
-          "model": "Muse Wondermax更多成绩",
-          "value": 14.0
-        },
-        {
-          "rank": 15,
-          "model": "Qwen4-Maxmax更多成绩",
-          "value": 15.0
-        },
-        {
-          "rank": 16,
-          "model": "GLM-5.4max更多成绩",
-          "value": 16.0
-        },
-        {
-          "rank": 17,
-          "model": "Muse Ember 1.1max更多成绩",
-          "value": 17.0
-        },
-        {
-          "rank": 18,
-          "model": "Step 5更多成绩",
-          "value": 18.0
-        },
-        {
-          "rank": 19,
-          "model": "Amazon Ergo更多成绩",
-          "value": 19.0
-        },
-        {
-          "rank": 20,
-          "model": "Claude Haiku 5.5max更多成绩",
-          "value": 20.0
-        },
-        {
-          "rank": 21,
-          "model": "Grok 4.7xhigh更多成绩",
-          "value": 21.0
-        },
-        {
-          "rank": 22,
-          "model": "Hy4更多成绩",
-          "value": 21.0
-        },
-        {
-          "rank": 23,
-          "model": "蚂Ling 3.2 Flash更多成绩",
-          "value": 23.0
-        },
-        {
-          "rank": 24,
-          "model": "DeepSeek-V4.1-Flash-1017max更多成绩",
-          "value": 24.0
-        },
-        {
-          "rank": 25,
-          "model": "ERNIE 5.5 Flash Preview更多成绩",
-          "value": 25.0
-        },
-        {
-          "rank": 26,
-          "model": "Inkling 2 Small更多成绩",
-          "value": 25.0
-        },
-        {
-          "rank": 27,
-          "model": "小MiMo-V2.6-Pro更多成绩",
-          "value": 27.0
-        },
-        {
-          "rank": 28,
-          "model": "MiniMax M3.1 Flash更多成绩",
-          "value": 28.0
-        },
-        {
-          "rank": 29,
-          "model": "Qwen3.8-Flash-Next更多成绩",
-          "value": 29.0
-        },
-        {
-          "rank": 30,
-          "model": "JJoyAI-VL-Preview",
-          "value": 29.0
-        },
-        {
-          "rank": 31,
-          "model": "GPT-6 Lunamax更多成绩",
-          "value": 29.0
-        },
-        {
-          "rank": 32,
-          "model": "GLM-5.3-Flashmax更多成绩",
-          "value": 29.0
-        },
-        {
-          "rank": 33,
-          "model": "小MiMo-V2.6-Flash更多成绩",
-          "value": 33.0
-        },
-        {
-          "rank": 34,
-          "model": "Mistral Large 4high更多成绩",
-          "value": 34.0
-        },
-        {
-          "rank": 35,
-          "model": "Muse Spark Openxhigh更多成绩",
-          "value": 35.0
-        },
-        {
-          "rank": 36,
-          "model": "Qwen4-35B-A3Bxhigh更多成绩",
-          "value": 35.0
-        },
-        {
-          "rank": 37,
-          "model": "USolar Mini 4.5",
-          "value": 37.0
-        },
-        {
-          "rank": 38,
-          "model": "Hy4 Flash更多成绩",
-          "value": 37.0
-        },
-        {
-          "rank": 39,
-          "model": "SAgnes 2.5 Pro Theta",
-          "value": 37.0
-        },
-        {
-          "rank": 40,
-          "model": "蚂Ling 3.2 Air更多成绩",
-          "value": 40.0
-        },
-        {
-          "rank": 41,
-          "model": "MQuasar 1.2 358Bmax",
-          "value": 40.0
-        },
-        {
-          "rank": 42,
-          "model": "DeepSeek-V4-Promax更多成绩",
-          "value": 40.0
-        },
-        {
-          "rank": 43,
-          "model": "NNanbeige4.3-33B",
-          "value": 43.0
-        },
-        {
-          "rank": 44,
-          "model": "Inkling 2 Mini更多成绩",
-          "value": 43.0
-        },
-        {
-          "rank": 45,
-          "model": "CJT-4.1 Flash 236B A21B",
-          "value": 45.0
-        },
-        {
-          "rank": 46,
-          "model": "IK2 Horizon 375B A23B",
-          "value": 46.0
-        },
-        {
-          "rank": 47,
-          "model": "Beam更多成绩",
-          "value": 46.0
-        },
-        {
-          "rank": 48,
-          "model": "NNanbeige4.3-3B",
-          "value": 48.0
-        },
-        {
-          "rank": 49,
-          "model": "USolar Pro 4更多成绩",
-          "value": 49.0
-        },
-        {
-          "rank": 50,
-          "model": "IK2 Horizon 32B",
-          "value": 49.0
-        },
-        {
-          "rank": 51,
-          "model": "IK2 Horizon MoVA 36B A4B",
-          "value": 49.0
-        },
-        {
-          "rank": 52,
-          "model": "AApodex 1.1",
-          "value": 49.0
-        },
-        {
-          "rank": 53,
-          "model": "Nemotron 3.5 Super VL更多成绩",
-          "value": 49.0
-        },
-        {
-          "rank": 54,
-          "model": "Inklingxhigh更多成绩",
-          "value": 54.0
-        },
-        {
-          "rank": 55,
-          "model": "Nemotron 3 Ultrareasoning更多成绩",
-          "value": 55.0
-        },
-        {
-          "rank": 56,
-          "model": "Gemini 3.5 Flash-Lite更多成绩",
-          "value": 55.0
-        },
-        {
-          "rank": 57,
-          "model": "MiniCPM5-15B-A2.5B更多成绩",
-          "value": 57.0
-        },
-        {
-          "rank": 58,
-          "model": "KMi:dm K 3.0 Pro",
-          "value": 57.0
-        },
-        {
-          "rank": 59,
-          "model": "IK2 Horizon 7B",
-          "value": 57.0
-        },
-        {
-          "rank": 60,
-          "model": "SA.X-K2",
+          "model": "Gemini 4 Carbon",
           "value": 60.0
         },
         {
-          "rank": 61,
-          "model": "IK2 Horizon 3.7B",
-          "value": 61.0
+          "rank": 5,
+          "model": "Claude Opus 5.5",
+          "value": 59.0
         },
         {
-          "rank": 62,
-          "model": "LK-EXAONE 2.0",
-          "value": 61.0
+          "rank": 6,
+          "model": "GPT-6 Astra",
+          "value": 57.0
         },
         {
-          "rank": 63,
-          "model": "Muse Glimmer-30Bhigh更多成绩",
-          "value": 63.0
+          "rank": 7,
+          "model": "GPT-6.2 Sol",
+          "value": 57.0
         },
         {
-          "rank": 64,
-          "model": "Command A+更多成绩",
-          "value": 63.0
+          "rank": 8,
+          "model": "Claude Sonnet 5.5",
+          "value": 55.0
         },
         {
-          "rank": 65,
-          "model": "LLFM3-1.7B",
-          "value": 63.0
+          "rank": 9,
+          "model": "GPT-6.1 Sol",
+          "value": 55.0
         },
         {
-          "rank": 66,
-          "model": "Nemotron 3.5 Lightning更多成绩",
-          "value": 63.0
+          "rank": 10,
+          "model": "Gemini 4 Hydrogen",
+          "value": 54.0
         },
         {
-          "rank": 67,
-          "model": "Gemma 4 E4Breasoning更多成绩",
-          "value": 67.0
+          "rank": 11,
+          "model": "Gemini 4 Argon",
+          "value": 51.0
         },
         {
-          "rank": 68,
-          "model": "Mistral Medium 3.5更多成绩",
-          "value": 67.0
+          "rank": 12,
+          "model": "GPT-6.1 Terra",
+          "value": 51.0
         },
         {
-          "rank": 69,
-          "model": "Gemma 4 31Breasoning更多成绩",
-          "value": 69.0
+          "rank": 13,
+          "model": "Claude Fable 5.1",
+          "value": 50.0
         },
         {
-          "rank": 70,
-          "model": "Mistral Small 4reasoning更多成绩",
-          "value": 69.0
+          "rank": 14,
+          "model": "MiniMax M4",
+          "value": 47.0
         },
         {
-          "rank": 71,
-          "model": "Gemma 4 26B A4Breasoning更多成绩",
-          "value": 69.0
+          "rank": 15,
+          "model": "Kimi K3.1 Pro",
+          "value": 47.0
         },
         {
-          "rank": 72,
-          "model": "GPT OSS 120Bhigh更多成绩",
-          "value": 69.0
+          "rank": 16,
+          "model": "Claude Opus 5",
+          "value": 44.0
         },
         {
-          "rank": 73,
-          "model": "North Mini Code",
-          "value": 73.0
+          "rank": 17,
+          "model": "Muse Wonder",
+          "value": 44.0
         },
         {
-          "rank": 74,
-          "model": "IK2 Horizon 0.9B",
-          "value": 73.0
+          "rank": 18,
+          "model": "GPT-6 Sol",
+          "value": 44.0
         },
         {
-          "rank": 75,
-          "model": "NVIDIA Nemotron 3 Nano 4B",
-          "value": 75.0
+          "rank": 19,
+          "model": "Qwen4 Max",
+          "value": 43.0
         },
         {
-          "rank": 76,
-          "model": "LLFM3-VL-2B",
-          "value": 75.0
+          "rank": 20,
+          "model": "GLM 5.4",
+          "value": 42.0
+        },
+        {
+          "rank": 21,
+          "model": "Step 5",
+          "value": 40.0
+        },
+        {
+          "rank": 22,
+          "model": "Amazon Ergo",
+          "value": 38.0
+        },
+        {
+          "rank": 23,
+          "model": "Claude Haiku 5.5",
+          "value": 37.0
+        },
+        {
+          "rank": 24,
+          "model": "Muse Spark 1.3",
+          "value": 37.0
+        },
+        {
+          "rank": 25,
+          "model": "Muse Ember",
+          "value": 36.0
+        },
+        {
+          "rank": 26,
+          "model": "Grok 4.7",
+          "value": 35.0
+        },
+        {
+          "rank": 27,
+          "model": "Hy4",
+          "value": 35.0
+        },
+        {
+          "rank": 28,
+          "model": "Qwen3.8 Max (0902)",
+          "value": 34.0
+        },
+        {
+          "rank": 29,
+          "model": "Ling 3.2 Flash inclusionAI",
+          "value": 33.0
+        },
+        {
+          "rank": 30,
+          "model": "DeepSeek V4.1 Flash 1017",
+          "value": 32.0
         }
       ]
-    },
-    "text": {
-      "name": "LMArena 文本竞技场",
-      "ok": false,
-      "stale": true,
-      "source": "https://lmarena.ai/leaderboard/text",
-      "via": "official",
-      "fetched_at": null,
-      "stale_from": null,
-      "error": "LMArena 文本榜解析行数不足（0）",
-      "items": []
     },
     "usage": {
       "name": "OpenRouter 真实用量",
       "ok": true,
       "stale": false,
+      "status": "ok",
       "source": "https://openrouter.ai/rankings.md",
       "via": "official",
-      "fetched_at": "2026-12-11T03:23:00+00:00",
+      "fetched_at": "2026-12-11T03:32:23+00:00",
       "items": [
         {
           "rank": 1,
@@ -560,106 +326,52 @@
     },
     "zh": {
       "name": "SuperCLUE 中文综合",
-      "ok": true,
+      "ok": false,
       "stale": false,
+      "status": "down",
       "source": "https://www.superclueai.com/generalpage",
       "via": "official",
-      "fetched_at": "2026-12-11T03:23:09+00:00",
-      "items": [
-        {
-          "rank": 1,
-          "model": "Qwen4-Max",
-          "value": 61.61
-        },
-        {
-          "rank": 2,
-          "model": "Kimi-K3.1-Pro",
-          "value": 61.46
-        },
-        {
-          "rank": 3,
-          "model": "Hy4",
-          "value": 61.01
-        },
-        {
-          "rank": 4,
-          "model": "DeepSeek-V4.1-Flash-1017",
-          "value": 58.95
-        },
-        {
-          "rank": 5,
-          "model": "GLM-5.3",
-          "value": 50.66
-        },
-        {
-          "rank": 6,
-          "model": "GLM-5.3-Flash",
-          "value": 47.18
-        },
-        {
-          "rank": 7,
-          "model": "Qwen3.8-Max-0902",
-          "value": 43.22
-        },
-        {
-          "rank": 7,
-          "model": "Hy4-Preview",
-          "value": 42.96
-        },
-        {
-          "rank": 8,
-          "model": "Doubao-Seed-2.1-Pro-260915",
-          "value": 42.06
-        },
-        {
-          "rank": 8,
-          "model": "MiniMax",
-          "value": 41.35
-        },
-        {
-          "rank": 8,
-          "model": "Step-5-Preview",
-          "value": 41.23
-        },
-        {
-          "rank": 8,
-          "model": "MiniMax-M3",
-          "value": 41.17
-        },
-        {
-          "rank": 9,
-          "model": "Qwen3.8-Flash",
-          "value": 39.81
-        },
-        {
-          "rank": 9,
-          "model": "LongCat-2.5-Preview",
-          "value": 39.59
-        },
-        {
-          "rank": 10,
-          "model": "MiMo-V2.6-Flash",
-          "value": 36.4
-        },
-        {
-          "rank": 11,
-          "model": "Spark-X2.6",
-          "value": 35.39
-        },
-        {
-          "rank": 12,
-          "model": "MiMo-V2.6-Pro",
-          "value": 34.57
-        }
-      ]
+      "fetched_at": null,
+      "stale_from": null,
+      "error": "BrowserType.launch: Executable doesn't exist at /opt/vm/preinstall/ms-playwright/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║\n║ Please run",
+      "items": []
     }
   },
   "ranking": [
     {
-      "model": "Claude Opus 5.5 (Max)",
+      "model": "Claude Fable 5.2",
       "vendor": "Anthropic",
-      "score": 67.0,
+      "score": 85.0,
       "coverage": 2,
+      "dims": {
+        "agent": {
+          "rank": 1,
+          "score": 100.0,
+          "value": 1432.0
+        },
+        "intel": {
+          "rank": 1,
+          "score": 100.0,
+          "value": 65.0
+        },
+        "usage": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "zh": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        }
+      },
+      "rank": 1
+    },
+    {
+      "model": "Claude Opus 5.5",
+      "vendor": "Anthropic",
+      "score": 81.5,
+      "coverage": 3,
       "dims": {
         "agent": {
           "rank": 2,
@@ -667,14 +379,9 @@
           "value": 1358.0
         },
         "intel": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "text": {
-          "rank": null,
-          "score": 50,
-          "value": null
+          "rank": 5,
+          "score": 80.0,
+          "value": 59.0
         },
         "usage": {
           "rank": 4,
@@ -687,62 +394,23 @@
           "value": null
         }
       },
-      "rank": 1
-    },
-    {
-      "model": "Claude Fable 5.2 (Max)",
-      "vendor": "Anthropic",
-      "score": 65.0,
-      "coverage": 1,
-      "dims": {
-        "agent": {
-          "rank": 1,
-          "score": 100.0,
-          "value": 1432.0
-        },
-        "intel": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "text": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "usage": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "zh": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        }
-      },
       "rank": 2
     },
     {
-      "model": "Claude Fable 5.2max更多成绩",
-      "vendor": "Anthropic",
-      "score": 65.0,
-      "coverage": 1,
+      "model": "Gemini 4 Neon",
+      "vendor": "Google",
+      "score": 78.0,
+      "coverage": 2,
       "dims": {
         "agent": {
-          "rank": null,
-          "score": 50,
-          "value": null
+          "rank": 4,
+          "score": 85.0,
+          "value": 1310.0
         },
         "intel": {
-          "rank": 1,
-          "score": 100.0,
-          "value": 65.0
-        },
-        "text": {
-          "rank": null,
-          "score": 50,
-          "value": null
+          "rank": 2,
+          "score": 95.0,
+          "value": 62.0
         },
         "usage": {
           "rank": null,
@@ -758,25 +426,20 @@
       "rank": 3
     },
     {
-      "model": "GPT-6.2 Astramax更多成绩",
-      "vendor": "OpenAI",
-      "score": 63.5,
-      "coverage": 1,
+      "model": "Gemini 4 Carbon",
+      "vendor": "Google",
+      "score": 76.2,
+      "coverage": 2,
       "dims": {
         "agent": {
-          "rank": null,
-          "score": 50,
-          "value": null
+          "rank": 3,
+          "score": 90.0,
+          "value": 1311.0
         },
         "intel": {
-          "rank": 2,
-          "score": 95.0,
-          "value": 62.0
-        },
-        "text": {
-          "rank": null,
-          "score": 50,
-          "value": null
+          "rank": 4,
+          "score": 85.0,
+          "value": 60.0
         },
         "usage": {
           "rank": null,
@@ -792,25 +455,20 @@
       "rank": 4
     },
     {
-      "model": "Gemini 4 Carbon (High)",
-      "vendor": "Google",
-      "score": 62.0,
-      "coverage": 1,
+      "model": "Claude Sonnet 5.5",
+      "vendor": "Anthropic",
+      "score": 65.8,
+      "coverage": 2,
       "dims": {
         "agent": {
-          "rank": 3,
-          "score": 90.0,
-          "value": 1311.0
+          "rank": 5,
+          "score": 80.0,
+          "value": 1286.0
         },
         "intel": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "text": {
-          "rank": null,
-          "score": 50,
-          "value": null
+          "rank": 8,
+          "score": 65.0,
+          "value": 55.0
         },
         "usage": {
           "rank": null,
@@ -826,25 +484,20 @@
       "rank": 5
     },
     {
-      "model": "Gemini 4 Neonxhigh更多成绩",
-      "vendor": "Google",
-      "score": 62.0,
-      "coverage": 1,
+      "model": "GPT-6 Astra",
+      "vendor": "OpenAI",
+      "score": 64.0,
+      "coverage": 2,
       "dims": {
         "agent": {
-          "rank": null,
-          "score": 50,
-          "value": null
+          "rank": 8,
+          "score": 65.0,
+          "value": 1273.0
         },
         "intel": {
-          "rank": 3,
-          "score": 90.0,
-          "value": 62.0
-        },
-        "text": {
-          "rank": null,
-          "score": 50,
-          "value": null
+          "rank": 6,
+          "score": 75.0,
+          "value": 57.0
         },
         "usage": {
           "rank": null,
@@ -860,25 +513,20 @@
       "rank": 6
     },
     {
-      "model": "Gemini 4 Carbonhigh更多成绩",
-      "vendor": "Google",
-      "score": 60.5,
-      "coverage": 1,
+      "model": "GPT-6.2 Astra",
+      "vendor": "OpenAI",
+      "score": 62.2,
+      "coverage": 2,
       "dims": {
         "agent": {
-          "rank": null,
-          "score": 50,
-          "value": null
+          "rank": 12,
+          "score": 45.0,
+          "value": 1233.0
         },
         "intel": {
-          "rank": 4,
-          "score": 85.0,
-          "value": 4.0
-        },
-        "text": {
-          "rank": null,
-          "score": 50,
-          "value": null
+          "rank": 3,
+          "score": 90.0,
+          "value": 62.0
         },
         "usage": {
           "rank": null,
@@ -894,25 +542,20 @@
       "rank": 7
     },
     {
-      "model": "Gemini 4 Neon (xHigh)",
-      "vendor": "Google",
-      "score": 60.5,
+      "model": "GPT-6.2 Sol",
+      "vendor": "OpenAI",
+      "score": 57.0,
       "coverage": 1,
       "dims": {
         "agent": {
-          "rank": 4,
-          "score": 85.0,
-          "value": 1310.0
+          "rank": null,
+          "score": 50,
+          "value": null
         },
         "intel": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "text": {
-          "rank": null,
-          "score": 50,
-          "value": null
+          "rank": 7,
+          "score": 70.0,
+          "value": 57.0
         },
         "usage": {
           "rank": null,
@@ -928,146 +571,10 @@
       "rank": 8
     },
     {
-      "model": "Claude Opus 5.5max更多成绩",
-      "vendor": "Anthropic",
-      "score": 59.0,
-      "coverage": 1,
-      "dims": {
-        "agent": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "intel": {
-          "rank": 5,
-          "score": 80.0,
-          "value": 5.0
-        },
-        "text": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "usage": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "zh": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        }
-      },
-      "rank": 9
-    },
-    {
-      "model": "Claude Sonnet 5.5 (Max)",
-      "vendor": "Anthropic",
-      "score": 59.0,
-      "coverage": 1,
-      "dims": {
-        "agent": {
-          "rank": 5,
-          "score": 80.0,
-          "value": 1286.0
-        },
-        "intel": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "text": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "usage": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "zh": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        }
-      },
-      "rank": 10
-    },
-    {
-      "model": "DeepSeek V4.1 Flash 1017",
-      "vendor": "DeepSeek",
-      "score": 58.5,
-      "coverage": 2,
-      "dims": {
-        "agent": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "intel": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "text": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "usage": {
-          "rank": 1,
-          "score": 100.0,
-          "value": 69.8
-        },
-        "zh": {
-          "rank": 4,
-          "score": 85.0,
-          "value": 58.95
-        }
-      },
-      "rank": 11
-    },
-    {
-      "model": "GPT-6.2 Solmax更多成绩",
-      "vendor": "OpenAI",
-      "score": 57.5,
-      "coverage": 1,
-      "dims": {
-        "agent": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "intel": {
-          "rank": 6,
-          "score": 75.0,
-          "value": 6.0
-        },
-        "text": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "usage": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "zh": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        }
-      },
-      "rank": 12
-    },
-    {
       "model": "GLM 5.3 Flash",
       "vendor": "Zhipu AI",
-      "score": 57.0,
-      "coverage": 2,
+      "score": 56.8,
+      "coverage": 1,
       "dims": {
         "agent": {
           "rank": null,
@@ -1075,11 +582,6 @@
           "value": null
         },
         "intel": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "text": {
           "rank": null,
           "score": 50,
           "value": null
@@ -1090,221 +592,17 @@
           "value": 13.8
         },
         "zh": {
-          "rank": 6,
-          "score": 75.0,
-          "value": 47.18
-        }
-      },
-      "rank": 13
-    },
-    {
-      "model": "Kimi K3.1 Pro",
-      "vendor": "Moonshot AI",
-      "score": 56.5,
-      "coverage": 2,
-      "dims": {
-        "agent": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "intel": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "text": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "usage": {
-          "rank": 7,
-          "score": 70.0,
-          "value": 7.4
-        },
-        "zh": {
-          "rank": 2,
-          "score": 95.0,
-          "value": 61.46
-        }
-      },
-      "rank": 14
-    },
-    {
-      "model": "Claude Fable 5.1 (Max)",
-      "vendor": "Anthropic",
-      "score": 56.0,
-      "coverage": 1,
-      "dims": {
-        "agent": {
-          "rank": 7,
-          "score": 70.0,
-          "value": 1275.0
-        },
-        "intel": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "text": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "usage": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "zh": {
           "rank": null,
           "score": 50,
           "value": null
         }
       },
-      "rank": 15
-    },
-    {
-      "model": "Claude Sonnet 5.5max更多成绩",
-      "vendor": "Anthropic",
-      "score": 56.0,
-      "coverage": 1,
-      "dims": {
-        "agent": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "intel": {
-          "rank": 7,
-          "score": 70.0,
-          "value": 7.0
-        },
-        "text": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "usage": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "zh": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        }
-      },
-      "rank": 16
-    },
-    {
-      "model": "Qwen4-Max",
-      "vendor": "Alibaba",
-      "score": 55.0,
-      "coverage": 1,
-      "dims": {
-        "agent": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "intel": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "text": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "usage": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "zh": {
-          "rank": 1,
-          "score": 100.0,
-          "value": 61.61
-        }
-      },
-      "rank": 17
-    },
-    {
-      "model": "GPT-6 Astra (Max)",
-      "vendor": "OpenAI",
-      "score": 54.5,
-      "coverage": 1,
-      "dims": {
-        "agent": {
-          "rank": 8,
-          "score": 65.0,
-          "value": 1273.0
-        },
-        "intel": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "text": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "usage": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "zh": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        }
-      },
-      "rank": 18
-    },
-    {
-      "model": "Gemini 4 Hydrogenxhigh更多成绩",
-      "vendor": "Google",
-      "score": 54.5,
-      "coverage": 1,
-      "dims": {
-        "agent": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "intel": {
-          "rank": 8,
-          "score": 65.0,
-          "value": 8.0
-        },
-        "text": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "usage": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "zh": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        }
-      },
-      "rank": 19
+      "rank": 9
     },
     {
       "model": "DeepSeek V4.1 Flash",
       "vendor": "DeepSeek",
-      "score": 54.0,
+      "score": 56.0,
       "coverage": 1,
       "dims": {
         "agent": {
@@ -1313,11 +611,6 @@
           "value": null
         },
         "intel": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "text": {
           "rank": null,
           "score": 50,
           "value": null
@@ -1333,8 +626,298 @@
           "value": null
         }
       },
+      "rank": 10
+    },
+    {
+      "model": "GPT-6.1 Sol",
+      "vendor": "OpenAI",
+      "score": 55.2,
+      "coverage": 2,
+      "dims": {
+        "agent": {
+          "rank": 10,
+          "score": 55.0,
+          "value": 1237.0
+        },
+        "intel": {
+          "rank": 9,
+          "score": 60.0,
+          "value": 55.0
+        },
+        "usage": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "zh": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        }
+      },
+      "rank": 11
+    },
+    {
+      "model": "Gemini 4 Hydrogen",
+      "vendor": "Google",
+      "score": 55.2,
+      "coverage": 2,
+      "dims": {
+        "agent": {
+          "rank": 9,
+          "score": 60.0,
+          "value": 1269.0
+        },
+        "intel": {
+          "rank": 10,
+          "score": 55.0,
+          "value": 54.0
+        },
+        "usage": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "zh": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        }
+      },
+      "rank": 12
+    },
+    {
+      "model": "GPT-6 Luna",
+      "vendor": "OpenAI",
+      "score": 54.5,
+      "coverage": 1,
+      "dims": {
+        "agent": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "intel": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "usage": {
+          "rank": 5,
+          "score": 80.0,
+          "value": 8.0
+        },
+        "zh": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        }
+      },
+      "rank": 13
+    },
+    {
+      "model": "Hy4 flash",
+      "vendor": "Tencent",
+      "score": 53.8,
+      "coverage": 1,
+      "dims": {
+        "agent": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "intel": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "usage": {
+          "rank": 6,
+          "score": 75.0,
+          "value": 7.5
+        },
+        "zh": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        }
+      },
+      "rank": 14
+    },
+    {
+      "model": "Claude Fable 5.1",
+      "vendor": "Anthropic",
+      "score": 53.5,
+      "coverage": 2,
+      "dims": {
+        "agent": {
+          "rank": 7,
+          "score": 70.0,
+          "value": 1275.0
+        },
+        "intel": {
+          "rank": 13,
+          "score": 40.0,
+          "value": 50.0
+        },
+        "usage": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "zh": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        }
+      },
+      "rank": 15
+    },
+    {
+      "model": "MiniMax M3.1 Flash",
+      "vendor": "MiniMax",
+      "score": 52.2,
+      "coverage": 1,
+      "dims": {
+        "agent": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "intel": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "usage": {
+          "rank": 8,
+          "score": 65.0,
+          "value": 4.5
+        },
+        "zh": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        }
+      },
+      "rank": 16
+    },
+    {
+      "model": "Nemotron 3 Ultra (free)",
+      "vendor": "NVIDIA",
+      "score": 51.5,
+      "coverage": 1,
+      "dims": {
+        "agent": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "intel": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "usage": {
+          "rank": 9,
+          "score": 60.0,
+          "value": 4.3
+        },
+        "zh": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        }
+      },
+      "rank": 17
+    },
+    {
+      "model": "Muse Ember 1.1 (free)",
+      "vendor": "Meta",
+      "score": 50.8,
+      "coverage": 1,
+      "dims": {
+        "agent": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "intel": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "usage": {
+          "rank": 10,
+          "score": 55.0,
+          "value": 4.3
+        },
+        "zh": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        }
+      },
+      "rank": 18
+    },
+    {
+      "model": "GPT-6.1 Terra",
+      "vendor": "OpenAI",
+      "score": 48.2,
+      "coverage": 2,
+      "dims": {
+        "agent": {
+          "rank": 11,
+          "score": 50.0,
+          "value": 1236.0
+        },
+        "intel": {
+          "rank": 12,
+          "score": 45.0,
+          "value": 51.0
+        },
+        "usage": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "zh": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        }
+      },
+      "rank": 19
+    },
+    {
+      "model": "Gemini 4 Argon",
+      "vendor": "Google",
+      "score": 46.5,
+      "coverage": 2,
+      "dims": {
+        "agent": {
+          "rank": 13,
+          "score": 40.0,
+          "value": 1230.0
+        },
+        "intel": {
+          "rank": 11,
+          "score": 50.0,
+          "value": 51.0
+        },
+        "usage": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "zh": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        }
+      },
       "rank": 20
     }
   ],
-  "ranking_all_count": 111
+  "ranking_all_count": 37
 }
