@@ -1,6 +1,6 @@
 {
   "date": "2026-12-11",
-  "generated_at": "2026-12-11T03:34:17+00:00",
+  "generated_at": "2026-12-11T03:37:10+00:00",
   "weights": {
     "agent": 0.35,
     "intel": 0.35,
@@ -23,82 +23,97 @@
       "status": "ok",
       "source": "https://17nas.com/llm-leaderboard.php",
       "via": "mirror",
-      "fetched_at": "2026-12-11T03:34:06+00:00",
+      "fetched_at": "2026-12-11T03:36:33+00:00",
       "items": [
         {
           "rank": 1,
           "model": "Claude Fable 5.2 (Max)",
-          "value": 1432.0
+          "value": 1432.0,
+          "rank_original": 1
         },
         {
           "rank": 2,
           "model": "Claude Opus 5.5 (Max)",
-          "value": 1358.0
+          "value": 1358.0,
+          "rank_original": 2
         },
         {
           "rank": 3,
           "model": "Gemini 4 Carbon (High)",
-          "value": 1311.0
+          "value": 1311.0,
+          "rank_original": 3
         },
         {
           "rank": 4,
           "model": "Gemini 4 Neon (xHigh)",
-          "value": 1310.0
+          "value": 1310.0,
+          "rank_original": 4
         },
         {
           "rank": 5,
           "model": "Claude Sonnet 5.5 (Max)",
-          "value": 1286.0
+          "value": 1286.0,
+          "rank_original": 5
         },
         {
           "rank": 6,
           "model": "Claude Opus 5.5 (High)",
-          "value": 1282.0
+          "value": 1282.0,
+          "rank_original": 6
         },
         {
           "rank": 7,
           "model": "Claude Fable 5.1 (Max)",
-          "value": 1275.0
+          "value": 1275.0,
+          "rank_original": 7
         },
         {
           "rank": 8,
           "model": "GPT-6 Astra (Max)",
-          "value": 1273.0
+          "value": 1273.0,
+          "rank_original": 8
         },
         {
           "rank": 9,
           "model": "Gemini 4 Hydrogen (xHigh)",
-          "value": 1269.0
+          "value": 1269.0,
+          "rank_original": 9
         },
         {
           "rank": 10,
           "model": "GPT-6.1 Sol (Max)",
-          "value": 1237.0
+          "value": 1237.0,
+          "rank_original": 10
         },
         {
           "rank": 11,
           "model": "GPT-6.1 Terra (Max)",
-          "value": 1236.0
+          "value": 1236.0,
+          "rank_original": 11
         },
         {
           "rank": 12,
           "model": "GPT-6.2 Astra (Max)",
-          "value": 1233.0
+          "value": 1233.0,
+          "rank_original": 12
         },
         {
           "rank": 13,
           "model": "Gemini 4 Argon (High)",
-          "value": 1230.0
+          "value": 1230.0,
+          "rank_original": 13
         },
         {
           "rank": 14,
           "model": "MiniMax-M4",
-          "value": 1206.0
+          "value": 1206.0,
+          "rank_original": 14
         },
         {
           "rank": 15,
           "model": "Claude Sonnet 5.5 (High)",
-          "value": 1204.0
+          "value": 1204.0,
+          "rank_original": 15
         }
       ]
     },
@@ -109,157 +124,187 @@
       "status": "ok",
       "source": "https://llmbenchmark.ai/rankings/intelligence",
       "via": "mirror",
-      "fetched_at": "2026-12-11T03:34:07+00:00",
+      "fetched_at": "2026-12-11T03:36:35+00:00",
       "items": [
         {
           "rank": 1,
           "model": "Claude Fable 5.2",
-          "value": 65.0
+          "value": 65.0,
+          "rank_original": 1
         },
         {
           "rank": 2,
           "model": "Gemini 4 Neon",
-          "value": 62.0
+          "value": 62.0,
+          "rank_original": 2
         },
         {
           "rank": 3,
           "model": "GPT-6.2 Astra",
-          "value": 62.0
+          "value": 62.0,
+          "rank_original": 3
         },
         {
           "rank": 4,
           "model": "Gemini 4 Carbon",
-          "value": 60.0
+          "value": 60.0,
+          "rank_original": 4
         },
         {
           "rank": 5,
           "model": "Claude Opus 5.5",
-          "value": 59.0
+          "value": 59.0,
+          "rank_original": 5
         },
         {
           "rank": 6,
           "model": "GPT-6 Astra",
-          "value": 57.0
+          "value": 57.0,
+          "rank_original": 6
         },
         {
           "rank": 7,
           "model": "GPT-6.2 Sol",
-          "value": 57.0
+          "value": 57.0,
+          "rank_original": 7
         },
         {
           "rank": 8,
           "model": "Claude Sonnet 5.5",
-          "value": 55.0
+          "value": 55.0,
+          "rank_original": 8
         },
         {
           "rank": 9,
           "model": "GPT-6.1 Sol",
-          "value": 55.0
+          "value": 55.0,
+          "rank_original": 9
         },
         {
           "rank": 10,
           "model": "Gemini 4 Hydrogen",
-          "value": 54.0
+          "value": 54.0,
+          "rank_original": 10
         },
         {
           "rank": 11,
           "model": "Gemini 4 Argon",
-          "value": 51.0
+          "value": 51.0,
+          "rank_original": 11
         },
         {
           "rank": 12,
           "model": "GPT-6.1 Terra",
-          "value": 51.0
+          "value": 51.0,
+          "rank_original": 12
         },
         {
           "rank": 13,
           "model": "Claude Fable 5.1",
-          "value": 50.0
+          "value": 50.0,
+          "rank_original": 13
         },
         {
           "rank": 14,
           "model": "MiniMax M4",
-          "value": 47.0
+          "value": 47.0,
+          "rank_original": 14
         },
         {
           "rank": 15,
           "model": "Kimi K3.1 Pro",
-          "value": 47.0
+          "value": 47.0,
+          "rank_original": 15
         },
         {
           "rank": 16,
           "model": "Claude Opus 5",
-          "value": 44.0
+          "value": 44.0,
+          "rank_original": 16
         },
         {
           "rank": 17,
           "model": "Muse Wonder",
-          "value": 44.0
+          "value": 44.0,
+          "rank_original": 17
         },
         {
           "rank": 18,
           "model": "GPT-6 Sol",
-          "value": 44.0
+          "value": 44.0,
+          "rank_original": 18
         },
         {
           "rank": 19,
           "model": "Qwen4 Max",
-          "value": 43.0
+          "value": 43.0,
+          "rank_original": 19
         },
         {
           "rank": 20,
           "model": "GLM 5.4",
-          "value": 42.0
+          "value": 42.0,
+          "rank_original": 20
         },
         {
           "rank": 21,
           "model": "Step 5",
-          "value": 40.0
+          "value": 40.0,
+          "rank_original": 21
         },
         {
           "rank": 22,
           "model": "Amazon Ergo",
-          "value": 38.0
+          "value": 38.0,
+          "rank_original": 22
         },
         {
           "rank": 23,
           "model": "Claude Haiku 5.5",
-          "value": 37.0
+          "value": 37.0,
+          "rank_original": 23
         },
         {
           "rank": 24,
           "model": "Muse Spark 1.3",
-          "value": 37.0
+          "value": 37.0,
+          "rank_original": 24
         },
         {
           "rank": 25,
           "model": "Muse Ember",
-          "value": 36.0
+          "value": 36.0,
+          "rank_original": 25
         },
         {
           "rank": 26,
           "model": "Grok 4.7",
-          "value": 35.0
+          "value": 35.0,
+          "rank_original": 26
         },
         {
           "rank": 27,
           "model": "Hy4",
-          "value": 35.0
+          "value": 35.0,
+          "rank_original": 27
         },
         {
           "rank": 28,
           "model": "Qwen3.8 Max (0902)",
-          "value": 34.0
+          "value": 34.0,
+          "rank_original": 28
         },
         {
           "rank": 29,
           "model": "Ling 3.2 Flash inclusionAI",
-          "value": 33.0
+          "value": 33.0,
+          "rank_original": 29
         },
         {
           "rank": 30,
           "model": "DeepSeek V4.1 Flash 1017",
-          "value": 32.0
+          "value": 32.0,
+          "rank_original": 30
         }
       ]
     },
@@ -270,57 +315,67 @@
       "status": "ok",
       "source": "https://openrouter.ai/rankings.md",
       "via": "official",
-      "fetched_at": "2026-12-11T03:34:07+00:00",
+      "fetched_at": "2026-12-11T03:36:36+00:00",
       "items": [
         {
           "rank": 1,
           "model": "DeepSeek V4.1 Flash 1017",
-          "value": 69.8
+          "value": 69.8,
+          "rank_original": 1
         },
         {
           "rank": 2,
           "model": "GLM 5.3 Flash",
-          "value": 13.8
+          "value": 13.8,
+          "rank_original": 2
         },
         {
           "rank": 3,
           "model": "DeepSeek V4.1 Flash",
-          "value": 12.6
+          "value": 12.6,
+          "rank_original": 3
         },
         {
           "rank": 4,
           "model": "Claude Opus 5.5",
-          "value": 11.2
+          "value": 11.2,
+          "rank_original": 4
         },
         {
           "rank": 5,
           "model": "GPT-6 Luna",
-          "value": 8.0
+          "value": 8.0,
+          "rank_original": 5
         },
         {
           "rank": 6,
           "model": "Hy4 flash",
-          "value": 7.5
+          "value": 7.5,
+          "rank_original": 6
         },
         {
           "rank": 7,
           "model": "Kimi K3.1 Pro",
-          "value": 7.4
+          "value": 7.4,
+          "rank_original": 7
         },
         {
           "rank": 8,
           "model": "MiniMax M3.1 Flash",
-          "value": 4.5
+          "value": 4.5,
+          "rank_original": 8
         },
         {
           "rank": 9,
           "model": "Nemotron 3 Ultra (free)",
-          "value": 4.3
+          "value": 4.3,
+          "rank_original": 9
         },
         {
           "rank": 10,
           "model": "Muse Ember 1.1 (free)",
-          "value": 4.3
+          "value": 4.3,
+          "rank_original": 10
         }
       ]
     },
@@ -336,87 +391,104 @@
         {
           "rank": 1,
           "model": "Qwen4-Max",
-          "value": 61.61
+          "value": 61.61,
+          "rank_original": 1
         },
         {
           "rank": 2,
           "model": "Kimi-K3.1-Pro",
-          "value": 61.46
+          "value": 61.46,
+          "rank_original": 2
         },
         {
           "rank": 3,
           "model": "Hy4",
-          "value": 61.01
+          "value": 61.01,
+          "rank_original": 3
         },
         {
           "rank": 4,
           "model": "DeepSeek-V4.1-Flash-1017",
-          "value": 58.95
+          "value": 58.95,
+          "rank_original": 4
         },
         {
           "rank": 5,
           "model": "GLM-5.3",
-          "value": 50.66
+          "value": 50.66,
+          "rank_original": 5
         },
         {
           "rank": 6,
           "model": "GLM-5.3-Flash",
-          "value": 47.18
+          "value": 47.18,
+          "rank_original": 6
         },
         {
           "rank": 7,
           "model": "Qwen3.8-Max-0902",
-          "value": 43.22
+          "value": 43.22,
+          "rank_original": 7
         },
         {
-          "rank": 7,
+          "rank": 8,
           "model": "Hy4-Preview",
-          "value": 42.96
+          "value": 42.96,
+          "rank_original": 7
         },
         {
-          "rank": 8,
+          "rank": 9,
           "model": "Doubao-Seed-2.1-Pro-260915",
-          "value": 42.06
-        },
-        {
-          "rank": 8,
-          "model": "MiniMax",
-          "value": 41.35
-        },
-        {
-          "rank": 8,
-          "model": "Step-5-Preview",
-          "value": 41.23
-        },
-        {
-          "rank": 8,
-          "model": "MiniMax-M3",
-          "value": 41.17
-        },
-        {
-          "rank": 9,
-          "model": "Qwen3.8-Flash",
-          "value": 39.81
-        },
-        {
-          "rank": 9,
-          "model": "LongCat-2.5-Preview",
-          "value": 39.59
+          "value": 42.06,
+          "rank_original": 8
         },
         {
           "rank": 10,
-          "model": "MiMo-V2.6-Flash",
-          "value": 36.4
+          "model": "MiniMax",
+          "value": 41.35,
+          "rank_original": 8
         },
         {
           "rank": 11,
-          "model": "Spark-X2.6",
-          "value": 35.39
+          "model": "Step-5-Preview",
+          "value": 41.23,
+          "rank_original": 8
         },
         {
           "rank": 12,
+          "model": "MiniMax-M3",
+          "value": 41.17,
+          "rank_original": 8
+        },
+        {
+          "rank": 13,
+          "model": "Qwen3.8-Flash",
+          "value": 39.81,
+          "rank_original": 9
+        },
+        {
+          "rank": 14,
+          "model": "LongCat-2.5-Preview",
+          "value": 39.59,
+          "rank_original": 9
+        },
+        {
+          "rank": 15,
+          "model": "MiMo-V2.6-Flash",
+          "value": 36.4,
+          "rank_original": 10
+        },
+        {
+          "rank": 16,
+          "model": "Spark-X2.6",
+          "value": 35.39,
+          "rank_original": 11
+        },
+        {
+          "rank": 17,
           "model": "MiMo-V2.6-Pro",
-          "value": 34.57
+          "value": 34.57,
+          "rank_original": 12
         }
       ]
     }
@@ -684,35 +756,6 @@
       "rank": 9
     },
     {
-      "model": "DeepSeek V4.1 Flash",
-      "vendor": "DeepSeek",
-      "score": 56.0,
-      "coverage": 1,
-      "dims": {
-        "agent": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "intel": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "usage": {
-          "rank": 3,
-          "score": 90.0,
-          "value": 12.6
-        },
-        "zh": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        }
-      },
-      "rank": 10
-    },
-    {
       "model": "GPT-6.1 Sol",
       "vendor": "OpenAI",
       "score": 55.2,
@@ -739,7 +782,7 @@
           "value": null
         }
       },
-      "rank": 11
+      "rank": 10
     },
     {
       "model": "Gemini 4 Hydrogen",
@@ -768,10 +811,10 @@
           "value": null
         }
       },
-      "rank": 12
+      "rank": 11
     },
     {
-      "model": "GLM-5.3",
+      "model": "GLM 5.3",
       "vendor": "Zhipu AI",
       "score": 54.5,
       "coverage": 1,
@@ -797,7 +840,7 @@
           "value": 50.66
         }
       },
-      "rank": 13
+      "rank": 12
     },
     {
       "model": "GPT-6 Luna",
@@ -826,7 +869,7 @@
           "value": null
         }
       },
-      "rank": 14
+      "rank": 13
     },
     {
       "model": "Hy4 flash",
@@ -855,7 +898,7 @@
           "value": null
         }
       },
-      "rank": 15
+      "rank": 14
     },
     {
       "model": "Claude Fable 5.1",
@@ -884,36 +927,7 @@
           "value": null
         }
       },
-      "rank": 16
-    },
-    {
-      "model": "Qwen3.8-Max-0902",
-      "vendor": "Alibaba",
-      "score": 53.0,
-      "coverage": 1,
-      "dims": {
-        "agent": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "intel": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "usage": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "zh": {
-          "rank": 7,
-          "score": 70.0,
-          "value": 43.22
-        }
-      },
-      "rank": 17
+      "rank": 15
     },
     {
       "model": "Kimi K3.1 Pro",
@@ -942,39 +956,10 @@
           "value": 61.46
         }
       },
-      "rank": 18
+      "rank": 16
     },
     {
-      "model": "Doubao-Seed-2.1-Pro-260915",
-      "vendor": "ByteDance",
-      "score": 52.2,
-      "coverage": 1,
-      "dims": {
-        "agent": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "intel": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "usage": {
-          "rank": null,
-          "score": 50,
-          "value": null
-        },
-        "zh": {
-          "rank": 8,
-          "score": 65.0,
-          "value": 42.06
-        }
-      },
-      "rank": 19
-    },
-    {
-      "model": "MiniMax",
+      "model": "MiniMax M3.1 Flash",
       "vendor": "MiniMax",
       "score": 52.2,
       "coverage": 1,
@@ -990,18 +975,105 @@
           "value": null
         },
         "usage": {
+          "rank": 8,
+          "score": 65.0,
+          "value": 4.5
+        },
+        "zh": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        }
+      },
+      "rank": 17
+    },
+    {
+      "model": "Doubao Seed 2.1 Pro",
+      "vendor": "ByteDance",
+      "score": 51.5,
+      "coverage": 1,
+      "dims": {
+        "agent": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "intel": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "usage": {
           "rank": null,
           "score": 50,
           "value": null
         },
         "zh": {
-          "rank": 8,
-          "score": 65.0,
+          "rank": 9,
+          "score": 60.0,
+          "value": 42.06
+        }
+      },
+      "rank": 18
+    },
+    {
+      "model": "Nemotron 3 Ultra (free)",
+      "vendor": "NVIDIA",
+      "score": 51.5,
+      "coverage": 1,
+      "dims": {
+        "agent": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "intel": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "usage": {
+          "rank": 9,
+          "score": 60.0,
+          "value": 4.3
+        },
+        "zh": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        }
+      },
+      "rank": 19
+    },
+    {
+      "model": "MiniMax",
+      "vendor": "MiniMax",
+      "score": 50.8,
+      "coverage": 1,
+      "dims": {
+        "agent": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "intel": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "usage": {
+          "rank": null,
+          "score": 50,
+          "value": null
+        },
+        "zh": {
+          "rank": 10,
+          "score": 55.0,
           "value": 41.35
         }
       },
       "rank": 20
     }
   ],
-  "ranking_all_count": 47
+  "ranking_all_count": 45
 }

@@ -40,6 +40,7 @@ def canon(name: str) -> str:
     s = DASH.sub(" ", s)
     s = re.sub(r"更多成绩|默认回退|preview|exp\b", "", s, flags=re.I)
     s = re.sub(r"\s+", " ", s).strip().lower()
+    s = re.sub(r"\s\d{4,6}$", "", s)   # 去掉 1017 / 0902 / 260915 这类发布日快照号
     # 去掉聚合站粘连的推理档位后缀，如 "fable 5.2max" / "neonxhigh"
     s = re.sub(r"(max|xhigh|high|medium|low|thinking|reasoning|non reasoning)$", "", s).strip()
     return s
@@ -112,8 +113,13 @@ def main() -> int:
                 "error": payload.get("error", "本次未抓到"),
                 "items": items,
             }
+        items = sorted(entry["items"], key=lambda it: (it.get("rank") or 999, -(it.get("value") or 0)))
+        for i, it in enumerate(items, 1):
+            it["rank_original"] = it.get("rank")
+            it["rank"] = i
+        entry["items"] = items
         boards_out[key] = entry
-        rank_lists[key] = entry["items"]
+        rank_lists[key] = items
 
     # 汇总所有出现过的模型
     display: dict[str, str] = {}
@@ -123,6 +129,8 @@ def main() -> int:
             if key and key not in display:
                 show = re.sub(r"\s*\((?:max|high|xhigh|medium|low|thinking|reasoning|non[- ]?reasoning)\)\s*$",
                               "", it["model"].strip(), flags=re.I)
+                if " " not in show:
+                    show = re.sub(r"-\d{4,6}$", "", show).replace("-", " ")  # 中文榜连字符命名统一成空格
                 display[key] = re.sub(r"\s+", " ", show)
 
     ranking = []

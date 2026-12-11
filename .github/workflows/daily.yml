@@ -71,10 +71,20 @@ jobs:
           git add data
           if git diff --cached --quiet; then
             echo "快照无变化，跳过提交"
-          else
-            git commit -m "data: $(TZ=Asia/Shanghai date +%F) 快照"
-            git push
+            exit 0
           fi
+          git commit -m "data: $(TZ=Asia/Shanghai date +%F) 快照"
+          for i in 1 2 3; do
+            if git push; then
+              echo "推送成功（第 $i 次尝试）"
+              exit 0
+            fi
+            echo "推送被拒，rebase 后重试 $i"
+            git -c core.editor=true pull --rebase --autostash origin main || true
+            sleep $((i * 5))
+          done
+          echo "连续三次推送失败" >&2
+          exit 1
 
       - uses: actions/configure-pages@v5
 
