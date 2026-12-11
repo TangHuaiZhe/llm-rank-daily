@@ -1,6 +1,7 @@
 name: debug-dump
 on:
   workflow_dispatch:
+
 jobs:
   dump:
     runs-on: ubuntu-latest
@@ -11,24 +12,30 @@ jobs:
           python-version: "3.12"
       - run: pip install "playwright>=1.47" requests
       - run: python -m playwright install --with-deps chromium
-      - name: dump lmarena text
-        run: python - << 'PY'
-from playwright.sync_api import sync_playwright
-UA="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-with sync_playwright() as p:
-    b=p.chromium.launch(args=["--disable-blink-features=AutomationControlled"])
-    pg=b.new_context(user_agent=UA,locale="en-US",viewport={"width":1440,"height":1200}).new_page()
-    for url in ["https://lmarena.ai/leaderboard/text","https://lmarena.ai/leaderboard/agent"]:
-        try:
-            pg.goto(url,timeout=60000,wait_until="domcontentloaded")
-            pg.wait_for_timeout(8000)
-            t=pg.inner_text("body")
-            print(f"\n########## {url} len={len(t)} ##########")
-            print(t[:2600])
-            print("#### TR 行尝试 ####")
-            rows=pg.eval_on_selector_all("tr","els=>els.slice(0,12).map(e=>e.innerText.replace(/\\n/g,' | '))")
-            for r in rows: print("TR:",r[:160])
-        except Exception as e:
-            print(f"ERR {url}: {e}")
-    b.close()
-PY
+
+      - name: dump lmarena
+        run: |
+          cat > /tmp/dump.py << 'PY'
+          from playwright.sync_api import sync_playwright
+          UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+                "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36")
+          with sync_playwright() as p:
+              b = p.chromium.launch(args=["--disable-blink-features=AutomationControlled"])
+              ctx = b.new_context(user_agent=UA, locale="en-US", viewport={"width": 1440, "height": 1200})
+              pg = ctx.new_page()
+              for url in ["https://lmarena.ai/leaderboard/text", "https://lmarena.ai/leaderboard/agent"]:
+                  try:
+                      pg.goto(url, timeout=60000, wait_until="domcontentloaded")
+                      pg.wait_for_timeout(9000)
+                      t = pg.inner_text("body")
+                      print("########## " + url + " len=" + str(len(t)) + " ##########")
+                      print(t[:2400])
+                      rows = pg.eval_on_selector_all("tr", "els => els.slice(0,10).map(e => e.innerText.replace(/\\n/g,' | '))")
+                      print("#### TR ####")
+                      for r in rows:
+                          print("TR:", r[:170])
+                  except Exception as e:
+                      print("ERR " + url + " : " + str(e))
+              b.close()
+          PY
+          python /tmp/dump.py
