@@ -161,7 +161,7 @@ def sparkline(series: list[tuple[str, float]], w: int = 620, h: int = 150) -> st
     lo, hi = min(vals) - 2, max(vals) + 2
     pad = 28
     step = (w - pad * 2) / (len(series) - 1)
-    pts = [(pad + i * step, h - pad - (v - lo) / (hi - lo) * (h - pad * 2)) for i, v in enumerate(series)]
+    pts = [(pad + i * step, h - pad - (v - lo) / (hi - lo) * (h - pad * 2)) for i, v in enumerate(vals)]
     path = " ".join(f"{'M' if i == 0 else 'L'}{x:.1f},{y:.1f}" for i, (x, y) in enumerate(pts))
     last = pts[-1]
     return (
