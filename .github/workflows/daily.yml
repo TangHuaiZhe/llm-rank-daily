@@ -1,13 +1,13 @@
 name: daily-rank
 
 on:
-  schedule:
-    # GitHub Actions 用 UTC；00:10 UTC = 08:10 北京时间（留出构建时间，供 08:30 推送读取）
-    - cron: "10 0 * * *"
+  # 抓取统一在本地 Mac mini 上跑（scripts/mac_daily.sh，每天 07:50）。
+  # Actions 只负责：拿到快照后渲染并发布 Pages，不做抓取。
   workflow_dispatch:
   push:
     branches: [main]
     paths:
+      - "data/**"
       - "config/**"
       - "scripts/**"
       - ".github/workflows/daily.yml"
@@ -40,16 +40,29 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: 安装浏览器（用于 SPA 与反爬页面）
-        continue-on-error: true
-        run: python -m playwright install --with-deps chromium
-
       - name: 锚定日期（北京时间）
         id: d
         run: echo "date=$(TZ=Asia/Shanghai date +%F)" >> "$GITHUB_OUTPUT"
 
-      - name: 抓取各榜
+      - name: 检查当日快照是否已由本地抓取提交
+        id: check
+        run: |
+          if [ -f "data/${{ steps.d.outputs.date }}.json" ]; then
+            echo "have=1" >> "$GITHUB_OUTPUT"
+            echo "已存在 data/${{ steps.d.outputs.date }}.json（本地抓取），跳过云端抓取"
+          else
+            echo "have=0" >> "$GITHUB_OUTPUT"
+            echo "当日快照缺失，云端补抓一次"
+          fi
+
+      - name: 安装浏览器（仅在需要云端补抓时）
+        if: steps.check.outputs.have != '1'
+        continue-on-error: true
+        run: python -m playwright install --with-deps chromium
+
+      - name: 抓取各榜（云端补抓，仅在快照缺失时）
         id: fetch
+        if: steps.check.outputs.have != '1'
         continue-on-error: true
         env:
           RUN_DATE: ${{ steps.d.outputs.date }}
@@ -57,6 +70,7 @@ jobs:
         run: python scripts/fetch.py
 
       - name: 综合计算（断源时沿用上一份可用数据）
+        if: steps.check.outputs.have != '1'
         env:
           RUN_DATE: ${{ steps.d.outputs.date }}
         run: python scripts/compute.py
@@ -64,7 +78,8 @@ jobs:
       - name: 渲染静态页
         run: python scripts/build.py
 
-      - name: 提交当日快照
+      - name: 提交云端补抓的快照
+        if: steps.check.outputs.have != '1'
         run: |
           git config user.name "rank-bot"
           git config user.email "rank-bot@users.noreply.github.com"
@@ -73,7 +88,7 @@ jobs:
             echo "快照无变化，跳过提交"
             exit 0
           fi
-          git commit -m "data: $(TZ=Asia/Shanghai date +%F) 快照"
+          git commit -m "data: $(TZ=Asia/Shanghai date +%F) 快照（云端补抓）"
           for i in 1 2 3; do
             if git push; then
               echo "推送成功（第 $i 次尝试）"
@@ -98,7 +113,5 @@ jobs:
       - name: 抓取结果汇总
         if: always()
         run: |
+          echo "当日快照来源：${{ steps.check.outputs.have == '1' && '本地 Mac 抓取' || '云端补抓' }}"
           echo "抓取步骤结果：${{ steps.fetch.outcome }}"
-          if [ "${{ steps.fetch.outcome }}" != "success" ]; then
-            echo "::warning::部分或全部榜单抓取失败，页面已按降级策略沿用上一份数据，请查看日志。"
-          fi
