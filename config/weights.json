@@ -22,7 +22,8 @@
       "name": "OpenRouter 真实用量",
       "weight": 0.15,
       "url": "https://openrouter.ai/rankings.md",
-      "note": "周处理 token 量，反映真实采用"
+      "note": "周处理 token 量，反映真实采用",
+      "page_url": "https://openrouter.ai/rankings"
     },
     {
       "key": "zh",

@@ -42,6 +42,11 @@ footer{margin-top:56px;border-top:1px solid var(--line);padding-top:18px;color:v
 footer a{color:var(--accent)}
 .chart{margin-top:8px;overflow-x:auto}
 .spark{font-size:0}
+table.boards th:first-child,table.boards td:first-child{width:auto;text-align:left;color:inherit}
+table.boards td.link{text-align:left;white-space:normal}
+table.boards td.link a{color:var(--accent);text-decoration:none;word-break:break-all}
+table.boards td.link a:hover{text-decoration:underline}
+table.boards .pill{white-space:nowrap}
 """
 
 
@@ -63,6 +68,43 @@ def board_pills(today: dict) -> str:
             cls, label = "pill stale", f'{b["key"].upper()} 未取到'
         out.append(f'<span class="{cls}" title="{b["name"]}">{label}</span>')
     return "".join(out)
+
+
+VIA_LABEL = {"mirror": "第三方镜像", "official": "官方"}
+
+
+def board_href(b: dict) -> str:
+    """对外展示链接优先用 page_url（人可读页面），抓取仍走 url。"""
+    return b.get("page_url") or b["url"]
+
+
+def status_pill(entry: dict) -> str:
+    if entry.get("stale"):
+        return f'<span class="pill stale">沿用 {str(entry.get("stale_from") or "")[5:]}</span>'
+    if entry.get("ok"):
+        return f'<span class="pill ok">ok · {len(entry.get("items") or [])} 条</span>'
+    return '<span class="pill stale">未取到</span>'
+
+
+def board_links(today: dict) -> str:
+    """四个榜单的来源链接、权重与本次抓取状态。"""
+    rows = []
+    for b in BOARDS:
+        e = today["boards"].get(b["key"], {})
+        href = board_href(b)
+        host = href.split("//", 1)[-1]
+        rows.append(
+            f'<tr><td class="model"><b>{b["name"]}</b><span>{b["note"]}</span></td>'
+            f'<td>{int(round(b["weight"] * 100))}%</td>'
+            f'<td>{VIA_LABEL.get(e.get("via") or "", e.get("via") or "—")}</td>'
+            f'<td>{status_pill(e)}</td>'
+            f'<td class="link"><a href="{href}" target="_blank" rel="noopener">{host}</a></td></tr>'
+        )
+    return (
+        '<table class="boards"><thead><tr><th class="model">榜单</th><th>权重</th>'
+        '<th>抓取方式</th><th>本期状态</th><th class="link">原始链接</th></tr></thead>'
+        f'<tbody>{"".join(rows)}</tbody></table>'
+    )
 
 
 def key_points(today: dict, prev: dict | None) -> list[str]:
@@ -110,7 +152,7 @@ def render_index(today: dict, prev: dict | None) -> str:
             f'<td><b>{row["score"]}</b></td>{cells}</tr>'
         )
 
-    head_cells = "".join(f'<th title="{b["name"]}">{b["key"].upper()}</th>' for b in BOARDS)
+    head_cells = "".join(f'<th><a href="{board_href(b)}" target="_blank" rel="noopener" style="color:inherit">{b["key"].upper()}</a></th>' for b in BOARDS)
     points = "".join(f"<li>{p}</li>" for p in key_points(today, prev))
     weight_line = " + ".join(f'{b["name"]} {int(b["weight"] * 100)}%' for b in BOARDS)
     gen = today["generated_at"].replace("T", " ").replace("+00:00", " UTC")
@@ -146,9 +188,13 @@ def render_index(today: dict, prev: dict | None) -> str:
 <p class="note">权重：{weight_line}。每榜第 1 名记 100 分、每降一位 −5 分、最低 0 分；某模型未进入某榜时该维度按中性分 50 计，不剔除权重，避免「只在一个榜上靠前」被高估。综合分 = {len(BOARDS)} 个维度加权和。表格中的数字是该维度在榜内的<b>位次</b>，破折号表示未上榜。</p>
 <p class="note">源码与权重配置：<a href="https://github.com/TangHuaiZhe/llm-rank-daily">github.com/TangHuaiZhe/llm-rank-daily</a></p>
 
+<h2>榜单链接</h2>
+{board_links(today)}
+<p class="note">上表四列即本页的全部数据来源，点链接可直达原始榜单核对。LMArena 智能体竞技场与 AA 智能指数因官方站对机房 IP 有 Cloudflare 封禁，改由第三方镜像抓取；OpenRouter 与 SuperCLUE 走官方站。</p>
+
 <footer>
   <p>数据来源：LMArena 智能体竞技场（经第三方镜像）、Artificial Analysis 智能指数（经第三方镜像）、OpenRouter 真实用量、SuperCLUE 中文综合。各站数据更新时间不同，以页面标注为准；本页仅为公开数据的聚合复算，不构成任何评测结论。</p>
-  <p>每日 UTC 00:10（北京时间 08:10）自动构建，08:30 推送当日摘要。GitHub Actions 定时任务可能有数分钟排队延迟。</p>
+  <p>每日北京时间 07:50 在本机抓取四榜并推送当日快照，随后由 GitHub Actions 构建并发布本页，08:30 推送当日摘要。</p>
 </footer>
 </div></body></html>"""
 
@@ -215,7 +261,8 @@ def render_history(all_days: list[dict]) -> str:
 <h2>每日快照</h2>
 <table><thead><tr><th>日期</th><th class="model">第一名</th><th>分数</th><th class="model">紧随其后</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table>
-<footer><p>分数为当期加权综合分，权重调整会导致跨期不可直接比较。</p></footer>
+<footer><p>分数为当期加权综合分，权重调整会导致跨期不可直接比较。</p>
+<p>数据来源：{" · ".join(f'<a href="{board_href(b)}" target="_blank" rel="noopener">{b["name"]}</a>（{int(round(b["weight"]*100))}%）' for b in BOARDS)}。</p></footer>
 </div></body></html>"""
 
 
