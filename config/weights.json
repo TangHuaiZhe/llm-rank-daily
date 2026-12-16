@@ -1,36 +1,38 @@
 {
-  "version": 2,
-  "updated": "2026-12-11",
-  "note": "原「LMArena 文本竞技场」维度已移除：lmarena.ai 对 GitHub Actions 机房 IP 做 Cloudflare 封禁，且未找到包含完整榜单的可靠镜像。权重按剩余四榜重新分配。",
+  "version": 3,
+  "updated": "2026-12-16",
+  "note": "权重改为只取两个能力口径榜：LMArena 智能体竞技场 50% + AA 智能指数 50%。OpenRouter 真实用量（周 token 消耗）与 SuperCLUE 中文综合（中文场景分）按用户要求移出评分——前者衡量采用度、后者衡量语种适配，都不能代表模型能力本身，权重置 0，仅作为参考数据保留在页面并继续抓取。此前 v2 四榜权重（35/35/15/15）自 2026-12-16 起失效，跨 12-16 前后的综合分不可直接比较。",
   "boards": [
     {
       "key": "agent",
       "name": "LMArena 智能体竞技场",
-      "weight": 0.35,
+      "weight": 0.5,
       "url": "https://17nas.com/llm-leaderboard.php",
       "note": "真实 agent 会话中的净改进分，镜像自 LMArena Agent Arena Index"
     },
     {
       "key": "intel",
       "name": "AA 智能指数",
-      "weight": 0.35,
+      "weight": 0.5,
       "url": "https://llmbenchmark.ai/rankings/intelligence",
       "note": "Artificial Analysis Intelligence Index，9 项客观评测合成，镜像自 AA"
     },
     {
       "key": "usage",
       "name": "OpenRouter 真实用量",
-      "weight": 0.15,
+      "weight": 0,
       "url": "https://openrouter.ai/rankings.md",
-      "note": "周处理 token 量，反映真实采用",
-      "page_url": "https://openrouter.ai/rankings"
+      "note": "周处理 token 量，只反映采用度，不计入能力综合分",
+      "page_url": "https://openrouter.ai/rankings",
+      "reference": true
     },
     {
       "key": "zh",
       "name": "SuperCLUE 中文综合",
-      "weight": 0.15,
+      "weight": 0,
       "url": "https://www.superclueai.com/generalpage",
-      "note": "中文场景综合分，含国际模型参照"
+      "note": "中文场景综合分，只反映语种适配，不计入能力综合分",
+      "reference": true
     }
   ],
   "score_rule": {

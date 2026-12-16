@@ -16,8 +16,9 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONF = json.load(open(os.path.join(ROOT, "config/weights.json"), encoding="utf-8"))
 BOARDS = CONF["boards"]
+SCORING = [b for b in BOARDS if float(b.get("weight") or 0) > 0]  # 只有权重>0 的榜参与综合分
 RULE = CONF["score_rule"]
-TOTAL_W = sum(b["weight"] for b in BOARDS)
+TOTAL_W = sum(b["weight"] for b in SCORING)
 
 VENDORS = {
     "gemini": "Google", "google": "Google", "claude": "Anthropic", "gpt": "OpenAI", "openai": "OpenAI",
@@ -142,8 +143,9 @@ def main() -> int:
                 dims[b["key"]] = {"rank": None, "score": RULE["missing"], "value": None}
             else:
                 dims[b["key"]] = {"rank": hit["rank"], "score": score_of(hit["rank"]), "value": hit.get("value")}
-                coverage += 1
-        for b in BOARDS:
+                if b in SCORING:
+                    coverage += 1
+        for b in SCORING:
             total += dims[b["key"]]["score"] * b["weight"]
         ranking.append({
             "model": name,
@@ -161,6 +163,7 @@ def main() -> int:
         "date": date,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "weights": {b["key"]: b["weight"] for b in BOARDS},
+        "scoring_keys": [b["key"] for b in SCORING],
         "score_rule": RULE,
         "boards": boards_out,
         "ranking": ranking[: CONF.get("display_limit", 20)],
@@ -178,7 +181,7 @@ def main() -> int:
     print("沿用旧数据：" + (", ".join(stale) if stale else "无"))
     print("完全缺失：" + (", ".join(down) if down else "无"))
     for row in ranking[:10]:
-        print(f"  {row['rank']:>2}. {row['model']:<26} {row['score']:>5.1f}  覆盖 {row['coverage']}/{len(BOARDS)}")
+        print(f"  {row['rank']:>2}. {row['model']:<26} {row['score']:>5.1f}  覆盖 {row['coverage']}/{len(SCORING)}")
     return 0
 
 

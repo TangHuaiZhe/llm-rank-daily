@@ -8,6 +8,8 @@ from datetime import datetime
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CONF = json.load(open(os.path.join(ROOT, "config/weights.json"), encoding="utf-8"))
 BOARDS = CONF["boards"]
+SCORING = [b for b in BOARDS if float(b.get("weight") or 0) > 0]
+REFERENCE = [b for b in BOARDS if float(b.get("weight") or 0) <= 0]
 SITE = os.path.join(ROOT, "site")
 
 CSS = """
@@ -60,6 +62,8 @@ def board_pills(today: dict) -> str:
     out = []
     for b in BOARDS:
         e = today["boards"].get(b["key"], {})
+        if float(b.get("weight") or 0) <= 0:
+            continue
         if e.get("stale"):
             cls, label = "pill stale", f'{b["key"].upper()} 沿用 {str(e.get("stale_from") or "")[5:]}'
         elif e.get("ok"):
@@ -93,9 +97,11 @@ def board_links(today: dict) -> str:
         e = today["boards"].get(b["key"], {})
         href = board_href(b)
         host = href.split("//", 1)[-1]
+        w = int(round(b["weight"] * 100))
+        weight_txt = f"{w}%" if w else "0%（不计分）"
         rows.append(
             f'<tr><td class="model"><b>{b["name"]}</b><span>{b["note"]}</span></td>'
-            f'<td>{int(round(b["weight"] * 100))}%</td>'
+            f'<td>{weight_txt}</td>'
             f'<td>{VIA_LABEL.get(e.get("via") or "", e.get("via") or "—")}</td>'
             f'<td>{status_pill(e)}</td>'
             f'<td class="link"><a href="{href}" target="_blank" rel="noopener">{host}</a></td></tr>'
@@ -144,7 +150,7 @@ def render_index(today: dict, prev: dict | None) -> str:
     rk = today["ranking"]
     rows = []
     for row in rk:
-        cells = "".join(dim_cell(row["dims"], b["key"]) for b in BOARDS)
+        cells = "".join(dim_cell(row["dims"], b["key"]) for b in SCORING)
         cls = ' class="top"' if row["rank"] <= 3 else ""
         rows.append(
             f'<tr{cls}><td>{row["rank"]}</td>'
@@ -152,9 +158,9 @@ def render_index(today: dict, prev: dict | None) -> str:
             f'<td><b>{row["score"]}</b></td>{cells}</tr>'
         )
 
-    head_cells = "".join(f'<th><a href="{board_href(b)}" target="_blank" rel="noopener" style="color:inherit">{b["key"].upper()}</a></th>' for b in BOARDS)
+    head_cells = "".join(f'<th><a href="{board_href(b)}" target="_blank" rel="noopener" style="color:inherit">{b["key"].upper()}</a></th>' for b in SCORING)
     points = "".join(f"<li>{p}</li>" for p in key_points(today, prev))
-    weight_line = " + ".join(f'{b["name"]} {int(b["weight"] * 100)}%' for b in BOARDS)
+    weight_line = " + ".join(f'{b["name"]} {int(round(b["weight"] * 100))}%' for b in SCORING)
     gen = today["generated_at"].replace("T", " ").replace("+00:00", " UTC")
     stale_note = ""
     if any(today["boards"][b["key"]].get("stale") for b in BOARDS):
@@ -164,7 +170,7 @@ def render_index(today: dict, prev: dict | None) -> str:
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>大模型能力日报 · {today['date']}</title>
-<meta name="description" content="综合 LMArena、Artificial Analysis、OpenRouter、SuperCLUE 多榜数据的大模型能力日报">
+<meta name="description" content="以 LMArena 智能体竞技场与 Artificial Analysis 智能指数加权的大模型能力日报">
 <link rel="stylesheet" href="assets/style.css">
 </head><body><div class="wrap">
 <div class="masthead">
@@ -185,16 +191,17 @@ def render_index(today: dict, prev: dict | None) -> str:
 {stale_note}
 
 <h2>算法</h2>
-<p class="note">权重：{weight_line}。每榜第 1 名记 100 分、每降一位 −5 分、最低 0 分；某模型未进入某榜时该维度按中性分 50 计，不剔除权重，避免「只在一个榜上靠前」被高估。综合分 = {len(BOARDS)} 个维度加权和。表格中的数字是该维度在榜内的<b>位次</b>，破折号表示未上榜。</p>
+<p class="note">权重：{weight_line}，两者等权，只取衡量模型能力本身的两个榜。每榜第 1 名记 100 分、每降一位 −5 分、最低 0 分；某模型未进入某榜时该维度按中性分 50 计，不剔除权重，避免「只在一个榜上靠前」被高估。综合分 = {len(SCORING)} 个能力维度加权和。表格中的数字是该维度在榜内的<b>位次</b>，破折号表示未上榜。</p>
+<p class="note">OpenRouter 真实用量（周 token 消耗，衡量采用度）与 SuperCLUE 中文综合（衡量语种适配）自 2026-12-16 起权重置 0，不再影响综合分，仅作参考数据继续抓取展示；因此本日及此后的综合分与 12-16 之前的快照不可直接比较。</p>
 <p class="note">源码与权重配置：<a href="https://github.com/TangHuaiZhe/llm-rank-daily">github.com/TangHuaiZhe/llm-rank-daily</a></p>
 
 <h2>榜单链接</h2>
 {board_links(today)}
-<p class="note">上表四列即本页的全部数据来源，点链接可直达原始榜单核对。LMArena 智能体竞技场与 AA 智能指数因官方站对机房 IP 有 Cloudflare 封禁，改由第三方镜像抓取；OpenRouter 与 SuperCLUE 走官方站。</p>
+<p class="note">上表即本页的全部数据来源，点链接可直达原始榜单核对。前两行为参与评分的<b>能力榜</b>（LMArena 智能体竞技场经第三方镜像抓取，AA 智能指数因官方站封机房 IP 亦走镜像）；后两行为权重 0 的<b>参考榜</b>，走官方站，只展示抓取状态与原始数据，不进入综合分。</p>
 
 <footer>
-  <p>数据来源：LMArena 智能体竞技场（经第三方镜像）、Artificial Analysis 智能指数（经第三方镜像）、OpenRouter 真实用量、SuperCLUE 中文综合。各站数据更新时间不同，以页面标注为准；本页仅为公开数据的聚合复算，不构成任何评测结论。</p>
-  <p>每日北京时间 07:50 在本机抓取四榜并推送当日快照，随后由 GitHub Actions 构建并发布本页，08:30 推送当日摘要。</p>
+  <p>数据来源：LMArena 智能体竞技场（经第三方镜像）、Artificial Analysis 智能指数（经第三方镜像）两项能力榜等权计分；OpenRouter 真实用量、SuperCLUE 中文综合为参考项，不计分。各站数据更新时间不同，以页面标注为准；本页仅为公开数据的聚合复算，不构成任何评测结论。</p>
+  <p>每日北京时间 07:50 在本机抓取各榜并推送当日快照，随后由 GitHub Actions 构建并发布本页，08:30 推送当日摘要。</p>
 </footer>
 </div></body></html>"""
 
@@ -261,8 +268,8 @@ def render_history(all_days: list[dict]) -> str:
 <h2>每日快照</h2>
 <table><thead><tr><th>日期</th><th class="model">第一名</th><th>分数</th><th class="model">紧随其后</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table>
-<footer><p>分数为当期加权综合分，权重调整会导致跨期不可直接比较。</p>
-<p>数据来源：{" · ".join(f'<a href="{board_href(b)}" target="_blank" rel="noopener">{b["name"]}</a>（{int(round(b["weight"]*100))}%）' for b in BOARDS)}。</p></footer>
+<footer><p>分数为当期加权综合分。2026-12-16 起口径改为两个能力榜等权（LMArena 智能体竞技场 50% + AA 智能指数 50%），OpenRouter 用量与 SuperCLUE 中文权重置 0；此前快照按四榜 35/35/15/15 计算，故曲线在 12-16 处存在口径断点，不可直接比较。</p>
+<p>计分榜：{" · ".join(f'<a href="{board_href(b)}" target="_blank" rel="noopener">{b["name"]}</a>（{int(round(b["weight"]*100))}%）' for b in SCORING)}；参考榜（不计分）：{" · ".join(f'<a href="{board_href(b)}" target="_blank" rel="noopener">{b["name"]}</a>' for b in REFERENCE)}。</p></footer>
 </div></body></html>"""
 
 
