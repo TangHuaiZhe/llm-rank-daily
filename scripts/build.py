@@ -70,7 +70,9 @@ th{font-weight:600;color:var(--muted);font-size:12px;letter-spacing:.04em}
 th:first-child,td:first-child{text-align:left;width:2.4em;color:var(--muted)}
 td.model,th.model{text-align:left;white-space:normal}
 td.model b{font-weight:600}
-td.model span{color:var(--muted);font-size:12px;margin-left:6px}
+td.model .vendor{color:var(--muted);font-size:12px}
+.mrow{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;vertical-align:middle}
+td.model .mrow b{line-height:1.25}
 tr.top td.model b{color:var(--accent)}
 .dim-dash{color:var(--muted);opacity:.45}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
@@ -88,10 +90,11 @@ table.boards td.link{text-align:left;white-space:normal}
 table.boards td.link a{color:var(--accent);text-decoration:none;word-break:break-all}
 table.boards td.link a:hover{text-decoration:underline}
 table.boards .pill{white-space:nowrap}
-.vbadge{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#fff;border:1px solid var(--line);margin-right:8px;vertical-align:-6px;overflow:hidden;flex:0 0 auto}
+.vbadge{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#fff;border:1px solid var(--line);margin:0;overflow:hidden;flex:0 0 20px;line-height:0}
 .vbadge img{width:13px;height:13px;object-fit:contain;display:block}
 .vbadge.mono{background:var(--card);color:var(--muted);font-size:11px;font-weight:600;line-height:1}
 td.model{display:table-cell}
+.vbadge img{vertical-align:middle}
 """
 
 
@@ -143,7 +146,7 @@ def board_links(today: dict) -> str:
         w = int(round(b["weight"] * 100))
         weight_txt = f"{w}%" if w else "0%（不计分）"
         rows.append(
-            f'<tr><td class="model"><b>{b["name"]}</b><span>{b["note"]}</span></td>'
+            f'<tr><td class="model"><b>{b["name"]}</b><span class="vendor">{b["note"]}</span></td>'
             f'<td>{weight_txt}</td>'
             f'<td>{VIA_LABEL.get(e.get("via") or "", e.get("via") or "—")}</td>'
             f'<td>{status_pill(e)}</td>'
@@ -200,7 +203,7 @@ def render_index(today: dict, prev: dict | None) -> str:
         cls = ' class="top"' if row["rank"] <= 3 else ""
         rows.append(
             f'<tr{cls}><td>{row["rank"]}</td>'
-            f'<td class="model">{vendor_badge(row["vendor"])}<b>{row["model"]}</b><span>{row["vendor"]}</span></td>'
+            f'<td class="model"><span class="mrow">{vendor_badge(row["vendor"])}<b>{row["model"]}</b><span class="vendor">{row["vendor"]}</span></span></td>'
             f'<td><b>{row["score"]}</b></td>{cells}</tr>'
         )
 
@@ -282,7 +285,7 @@ def render_history(all_days: list[dict]) -> str:
         top = rk[0] if rk else None
         names = " · ".join(r["model"] for r in rk[1:4])
         rows.append(
-            f'<tr><td>{d["date"]}</td><td class="model">{vendor_badge(top["vendor"]) if top else ""}<b>{top["model"] if top else "—"}</b></td>'
+            f'<tr><td>{d["date"]}</td><td class="model"><span class="mrow">{vendor_badge(top["vendor"]) if top else ""}<b>{top["model"] if top else "—"}</b></span></td>'
             f'<td>{top["score"] if top else "—"}</td><td class="model" style="text-align:left;color:var(--muted)">{names}</td></tr>'
         )
 
