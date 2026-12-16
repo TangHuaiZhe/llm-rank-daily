@@ -11,3 +11,7 @@
 - `display_limit`：页面与 `data/<date>.json` 里 `ranking` 展示的行数（完整榜单保存在 `ranking_all_count` 与各榜 items 里）。
 
 改权重后请同步更新仓库根目录 `README.md` 的表格，否则文档与代码会对不上。
+
+## 运行记录
+
+- 2026-12-16：12-16 03:28（CST）那次定时运行的 `deploy-pages` 步骤失败（快照已提交、页面未刷新），改动本文件以触发一次重建。
