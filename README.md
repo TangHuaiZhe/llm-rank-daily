@@ -8,7 +8,7 @@
 
 ## 页面
 
-- `index.html`：今日综合排名 + 数据源状态 + 算法说明
+- `index.html`：今日综合排名（每行带厂商图标）+ 数据源状态与榜单链接 + 算法说明
 - `history.html`：每日快照与近期综合分趋势
 
 ## 参与合成的榜单
@@ -36,6 +36,7 @@
 ## 目录
 
 ```
+assets/vendors/      厂商图标（Simple Icons / Iconify logos / 官方 favicon，方形，构建时复制进 site/assets/vendors）
 config/weights.json   权重与榜单元信息
 scripts/sources.py    各榜抓取器（官方 → 镜像 → 聚合站，逐级回退）
 scripts/fetch.py      抓取调度，落 raw/<date>/<board>.json

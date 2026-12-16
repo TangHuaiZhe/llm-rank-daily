@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 from datetime import datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -11,6 +12,44 @@ BOARDS = CONF["boards"]
 SCORING = [b for b in BOARDS if float(b.get("weight") or 0) > 0]
 REFERENCE = [b for b in BOARDS if float(b.get("weight") or 0) <= 0]
 SITE = os.path.join(ROOT, "site")
+ASSETS = os.path.join(ROOT, "assets/vendors")
+
+# 厂商 → 本地图标文件（Simple Icons / Iconify logos / 官方 favicon，均为方形图）
+VENDOR_ICONS = {
+    "Anthropic": "anthropic.svg",
+    "OpenAI": "openai.svg",
+    "Google": "google.svg",
+    "Meta": "meta.svg",
+    "DeepSeek": "deepseek.svg",
+    "ByteDance": "bytedance.svg",
+    "Alibaba": "alibaba.svg",
+    "Moonshot AI": "moonshot.svg",
+    "Zhipu AI": "zhipu.png",
+    "Tencent": "tencent.png",
+    "Xiaomi": "xiaomi.svg",
+    "xAI": "xai.svg",
+    "Mistral": "mistral.svg",
+    "NVIDIA": "nvidia.svg",
+    "Baidu": "baidu.svg",
+    "MiniMax": "minimax.svg",
+    "Cohere": "cohere.svg",
+    "Microsoft": "microsoft.svg",
+    "IBM": "ibm.png",
+    "Amazon": "amazon.png",
+    "Upstage": "upstage.png",
+    "StepFun": "stepfun.png",
+    "Inception": "inception.png",
+    "Thinking Machines": "thinkingmachines.png",
+}
+
+
+def vendor_badge(vendor: str) -> str:
+    """厂商图标徽章；无图标时退化为首字缩写字标。"""
+    f = VENDOR_ICONS.get(vendor)
+    if f and os.path.exists(os.path.join(ASSETS, f)):
+        return f'<span class="vbadge" title="{vendor}"><img src="assets/vendors/{f}" alt="" loading="lazy"></span>'
+    initial = (vendor or "?")[:1]
+    return f'<span class="vbadge mono" title="{vendor}">{initial}</span>'
 
 CSS = """
 :root{--bg:#fbfaf7;--fg:#1c1b19;--muted:#6b6862;--line:#e3e0d8;--accent:#1f6f5c;--warn:#b06a2c;--card:#fff}
@@ -49,6 +88,10 @@ table.boards td.link{text-align:left;white-space:normal}
 table.boards td.link a{color:var(--accent);text-decoration:none;word-break:break-all}
 table.boards td.link a:hover{text-decoration:underline}
 table.boards .pill{white-space:nowrap}
+.vbadge{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:#fff;border:1px solid var(--line);margin-right:8px;vertical-align:-6px;overflow:hidden;flex:0 0 auto}
+.vbadge img{width:13px;height:13px;object-fit:contain;display:block}
+.vbadge.mono{background:var(--card);color:var(--muted);font-size:11px;font-weight:600;line-height:1}
+td.model{display:table-cell}
 """
 
 
@@ -123,12 +166,15 @@ def key_points(today: dict, prev: dict | None) -> list[str]:
     pts.append(f"综合第一是 <b>{head['model']}</b>（{head['vendor']}），{head['score']} 分{gap}。")
 
     widest = max(rk[:10], key=lambda r: r["coverage"])
-    if widest["coverage"] >= 4:
-        pts.append(f"<b>{widest['model']}</b> 在 {widest['coverage']}/{len(BOARDS)} 个榜单同时进入前列，是覆盖最广的模型，说明它在能力、人气和中文场景上都没有短板。")
+    if widest["coverage"] >= len(SCORING):
+        pts.append(f"<b>{widest['model']}</b> 在参与评分的 {len(SCORING)} 个能力榜上同时前列，是能力面覆盖最完整的模型。")
     else:
-        pts.append(f"本期没有模型能在全部 {len(BOARDS)} 个榜单同时进入前列，各榜偏好分歧明显，只看单一榜单容易误判。")
+        pts.append(f"没有模型能在 {len(SCORING)} 个能力榜上同时进入前列，两个榜偏好存在分歧，单看一榜容易误判。")
 
-    if prev and prev.get("ranking"):
+    same_scale = bool(prev) and (prev.get("weights") or {}) == (today.get("weights") or {})
+    if prev and prev.get("ranking") and not same_scale:
+        pts.append("上一份快照按四榜 35/35/15/15 口径计算，与本期两能力榜 50/50 不同，跨口径位次不具可比性。")
+    elif prev and prev.get("ranking"):
         pr = {r["model"]: r for r in prev["ranking"]}
         movers = [
             (r["model"], pr[r["model"]]["rank"] - r["rank"])
@@ -154,7 +200,7 @@ def render_index(today: dict, prev: dict | None) -> str:
         cls = ' class="top"' if row["rank"] <= 3 else ""
         rows.append(
             f'<tr{cls}><td>{row["rank"]}</td>'
-            f'<td class="model"><b>{row["model"]}</b><span>{row["vendor"]}</span></td>'
+            f'<td class="model">{vendor_badge(row["vendor"])}<b>{row["model"]}</b><span>{row["vendor"]}</span></td>'
             f'<td><b>{row["score"]}</b></td>{cells}</tr>'
         )
 
@@ -236,7 +282,7 @@ def render_history(all_days: list[dict]) -> str:
         top = rk[0] if rk else None
         names = " · ".join(r["model"] for r in rk[1:4])
         rows.append(
-            f'<tr><td>{d["date"]}</td><td class="model"><b>{top["model"] if top else "—"}</b></td>'
+            f'<tr><td>{d["date"]}</td><td class="model">{vendor_badge(top["vendor"]) if top else ""}<b>{top["model"] if top else "—"}</b></td>'
             f'<td>{top["score"] if top else "—"}</td><td class="model" style="text-align:left;color:var(--muted)">{names}</td></tr>'
         )
 
@@ -275,6 +321,8 @@ def render_history(all_days: list[dict]) -> str:
 
 def main() -> int:
     os.makedirs(os.path.join(SITE, "assets"), exist_ok=True)
+    if os.path.isdir(ASSETS):
+        shutil.copytree(ASSETS, os.path.join(SITE, "assets/vendors"), dirs_exist_ok=True)
     with open(os.path.join(SITE, "assets/style.css"), "w", encoding="utf-8") as fh:
         fh.write(CSS)
 
