@@ -20,6 +20,11 @@ SCORING = [b for b in BOARDS if float(b.get("weight") or 0) > 0]  # 只有权重
 RULE = CONF["score_rule"]
 TOTAL_W = sum(b["weight"] for b in SCORING)
 
+DOMESTIC_VENDORS = {
+    "DeepSeek", "ByteDance", "Zhipu AI", "Alibaba", "Moonshot AI", "Tencent",
+    "MiniMax", "Baidu", "StepFun", "Xiaomi", "InclusionAI",
+}
+
 VENDORS = {
     "gemini": "Google", "google": "Google", "claude": "Anthropic", "gpt": "OpenAI", "openai": "OpenAI",
     "muse": "Meta", "llama": "Meta", "deepseek": "DeepSeek", "kimi": "Moonshot AI", "qwen": "Alibaba",
@@ -159,6 +164,26 @@ def main() -> int:
     for i, row in enumerate(ranking, 1):
         row["rank"] = i
 
+    # 国产模型子榜：沿用同一套综合分，只在国产厂商（按模型归属厂商判定）内部重新排位
+    # 国产子榜：国产模型普遍缺席智能体榜，用中性分 50 排序会让“完全缺席”排在“已上榜但位次靠后”前面，
+    # 故国产榜不套用综合分排序，改按两榜中的实际位次（AA 智能指数优先）排，未上榜即无位次。
+    def dom_key(r):
+        it = r["dims"].get("intel") or {}
+        ag = r["dims"].get("agent") or {}
+        return (it.get("rank") is None, it.get("rank") or 999, ag.get("rank") or 999, r["model"])
+
+    domestic = [
+        {
+            "model": row["model"], "vendor": row["vendor"], "score": row["score"],
+            "coverage": row["coverage"], "dims": row["dims"], "overall_rank": row["rank"],
+        }
+        for row in ranking if row["vendor"] in DOMESTIC_VENDORS
+    ]
+    domestic.sort(key=dom_key)
+    for i, row in enumerate(domestic, 1):
+        row["rank"] = i
+    unranked = sum(1 for r in domestic if r["dims"]["agent"].get("rank") is None and r["dims"]["intel"].get("rank") is None)
+
     out = {
         "date": date,
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -168,6 +193,12 @@ def main() -> int:
         "boards": boards_out,
         "ranking": ranking[: CONF.get("display_limit", 20)],
         "ranking_all_count": len(ranking),
+        "domestic": {
+            "vendors": sorted(DOMESTIC_VENDORS),
+            "count": len(domestic),
+            "unranked_count": unranked,
+            "ranking": domestic[:30],
+        },
     }
 
     os.makedirs(os.path.join(ROOT, "data"), exist_ok=True)

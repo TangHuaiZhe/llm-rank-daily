@@ -71,6 +71,7 @@ th:first-child,td:first-child{text-align:left;width:2.4em;color:var(--muted)}
 td.model,th.model{text-align:left;white-space:normal}
 td.model b{font-weight:600}
 td.model .vendor{color:var(--muted);font-size:12px}
+td.model > .vendor{margin-left:6px}
 .mrow{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;vertical-align:middle}
 td.model .mrow b{line-height:1.25}
 tr.top td.model b{color:var(--accent)}
@@ -195,6 +196,46 @@ def key_points(today: dict, prev: dict | None) -> list[str]:
     return pts
 
 
+def domestic_block(today: dict) -> str:
+    """国产模型榜：按两能力榜实际位次排序（AA 智能指数优先），缺榜不补中性分。"""
+    dom = today.get("domestic") or {}
+    data = dom.get("ranking") or []
+    ranked = [r for r in data if ((r.get("dims") or {}).get("intel") or {}).get("rank") is not None]
+    if not ranked:
+        return ""
+    top = ranked[0]
+    it = top["dims"]["intel"]
+    zh = (top["dims"].get("zh") or {}).get("rank")
+    zh_txt = f"，中文榜第 {zh}" if zh else ""
+    rows = []
+    for r in ranked[:10]:
+        i = r["dims"].get("intel") or {}
+        z = r["dims"].get("zh") or {}
+        zt = f'<td>{z["rank"]}</td>' if z.get("rank") else '<td class="dim-dash">—</td>'
+        rows.append(
+            f'<tr><td>{r["rank"]}</td>'
+            f'<td class="model"><span class="mrow">{vendor_badge(r["vendor"])}<b>{r["model"]}</b>'
+            f'<span class="vendor">{r["vendor"]}</span></span></td>'
+            f'<td><b>{i.get("value")}</b></td><td>{i["rank"]}</td>{zt}</tr>'
+        )
+    count = dom.get("count") or len(data)
+    unranked = dom.get("unranked_count")
+    if unranked is None:
+        unranked = len(data) - len(ranked)
+    return (
+        '<h2>国产模型榜</h2>\n'
+        f'<p class="note">国产第一：<b>{top["model"]}</b>（{top["vendor"]}），AA 智能指数 <b>{it.get("value")}</b>，'
+        f'全球第 {it["rank"]} 位{zh_txt}。本期共 {count} 个国产模型，{len(ranked)} 个进入 AA 智能指数前 30，'
+        f'其余 {unranked} 个未进入任一能力榜。</p>\n'
+        '<table>\n<thead><tr><th>#</th><th class="model">模型</th><th>AA 智能指数</th>'
+        '<th>全球位次</th><th>中文榜</th></tr></thead>\n'
+        f'<tbody>{"".join(rows)}</tbody>\n</table>\n'
+        '<p class="note">国产厂商口径：DeepSeek、字节、智谱、阿里、月之暗面、腾讯、MiniMax、百度、阶跃、小米、无问芯穹，按模型归属厂商判定。'
+        '排序口径：本期智能体竞技场镜像只收录 15 行且无国产模型，国产排位实际由 AA 智能指数决定；未进入能力榜的模型不给中性分补偿、不在本榜排位，'
+        '避免「缺席」靠 50 分虚高。中文榜一列仅为参考（权重 0，不计入综合分）。</p>\n'
+    )
+
+
 def render_index(today: dict, prev: dict | None) -> str:
     rk = today["ranking"]
     rows = []
@@ -238,6 +279,8 @@ def render_index(today: dict, prev: dict | None) -> str:
 <tbody>{''.join(rows)}</tbody>
 </table>
 {stale_note}
+
+{domestic_block(today)}
 
 <h2>算法</h2>
 <p class="note">权重：{weight_line}，两者等权，只取衡量模型能力本身的两个榜。每榜第 1 名记 100 分、每降一位 −5 分、最低 0 分；某模型未进入某榜时该维度按中性分 50 计，不剔除权重，避免「只在一个榜上靠前」被高估。综合分 = {len(SCORING)} 个能力维度加权和。表格中的数字是该维度在榜内的<b>位次</b>，破折号表示未上榜。</p>

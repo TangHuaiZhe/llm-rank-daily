@@ -1079,5 +1079,594 @@
       "rank": 20
     }
   ],
-  "ranking_all_count": 44
+  "ranking_all_count": 44,
+  "domestic": {
+    "vendors": [
+      "Alibaba",
+      "Baidu",
+      "ByteDance",
+      "DeepSeek",
+      "InclusionAI",
+      "MiniMax",
+      "Moonshot AI",
+      "StepFun",
+      "Tencent",
+      "Xiaomi",
+      "Zhipu AI"
+    ],
+    "count": 19,
+    "unranked_count": 11,
+    "ranking": [
+      {
+        "model": "MiniMax M4",
+        "vendor": "MiniMax",
+        "score": 40.0,
+        "coverage": 1,
+        "dims": {
+          "agent": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "intel": {
+            "rank": 15,
+            "score": 30.0,
+            "value": 47.0
+          },
+          "usage": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "zh": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          }
+        },
+        "overall_rank": 29,
+        "rank": 1
+      },
+      {
+        "model": "Kimi K3.1 Pro",
+        "vendor": "Moonshot AI",
+        "score": 37.5,
+        "coverage": 1,
+        "dims": {
+          "agent": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "intel": {
+            "rank": 16,
+            "score": 25.0,
+            "value": 47.0
+          },
+          "usage": {
+            "rank": 8,
+            "score": 65.0,
+            "value": 7.5
+          },
+          "zh": {
+            "rank": 2,
+            "score": 95.0,
+            "value": 61.46
+          }
+        },
+        "overall_rank": 30,
+        "rank": 2
+      },
+      {
+        "model": "Qwen4 Max",
+        "vendor": "Alibaba",
+        "score": 27.5,
+        "coverage": 1,
+        "dims": {
+          "agent": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "intel": {
+            "rank": 20,
+            "score": 5.0,
+            "value": 43.0
+          },
+          "usage": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "zh": {
+            "rank": 1,
+            "score": 100.0,
+            "value": 61.61
+          }
+        },
+        "overall_rank": 34,
+        "rank": 3
+      },
+      {
+        "model": "GLM 5.4",
+        "vendor": "Zhipu AI",
+        "score": 25.0,
+        "coverage": 1,
+        "dims": {
+          "agent": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "intel": {
+            "rank": 21,
+            "score": 0.0,
+            "value": 42.0
+          },
+          "usage": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "zh": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          }
+        },
+        "overall_rank": 38,
+        "rank": 4
+      },
+      {
+        "model": "DeepSeek V4.1 Flash 1214",
+        "vendor": "DeepSeek",
+        "score": 25.0,
+        "coverage": 1,
+        "dims": {
+          "agent": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "intel": {
+            "rank": 22,
+            "score": 0.0,
+            "value": 41.0
+          },
+          "usage": {
+            "rank": 1,
+            "score": 100.0,
+            "value": 84.6
+          },
+          "zh": {
+            "rank": 4,
+            "score": 85.0,
+            "value": 58.95
+          }
+        },
+        "overall_rank": 37,
+        "rank": 5
+      },
+      {
+        "model": "Step 5",
+        "vendor": "StepFun",
+        "score": 25.0,
+        "coverage": 1,
+        "dims": {
+          "agent": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "intel": {
+            "rank": 23,
+            "score": 0.0,
+            "value": 40.0
+          },
+          "usage": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "zh": {
+            "rank": 11,
+            "score": 50.0,
+            "value": 41.23
+          }
+        },
+        "overall_rank": 44,
+        "rank": 6
+      },
+      {
+        "model": "Hy4",
+        "vendor": "Tencent",
+        "score": 25.0,
+        "coverage": 1,
+        "dims": {
+          "agent": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "intel": {
+            "rank": 29,
+            "score": 0.0,
+            "value": 35.0
+          },
+          "usage": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "zh": {
+            "rank": 3,
+            "score": 90.0,
+            "value": 61.01
+          }
+        },
+        "overall_rank": 40,
+        "rank": 7
+      },
+      {
+        "model": "Qwen3.8 Max (0902)",
+        "vendor": "Alibaba",
+        "score": 25.0,
+        "coverage": 1,
+        "dims": {
+          "agent": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "intel": {
+            "rank": 30,
+            "score": 0.0,
+            "value": 34.0
+          },
+          "usage": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "zh": {
+            "rank": 7,
+            "score": 70.0,
+            "value": 43.22
+          }
+        },
+        "overall_rank": 43,
+        "rank": 8
+      },
+      {
+        "model": "Doubao Seed 2.1 Pro",
+        "vendor": "ByteDance",
+        "score": 50.0,
+        "coverage": 0,
+        "dims": {
+          "agent": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "intel": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "usage": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "zh": {
+            "rank": 9,
+            "score": 60.0,
+            "value": 42.06
+          }
+        },
+        "overall_rank": 13,
+        "rank": 9
+      },
+      {
+        "model": "GLM 5.3",
+        "vendor": "Zhipu AI",
+        "score": 50.0,
+        "coverage": 0,
+        "dims": {
+          "agent": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "intel": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "usage": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "zh": {
+            "rank": 5,
+            "score": 80.0,
+            "value": 50.66
+          }
+        },
+        "overall_rank": 14,
+        "rank": 10
+      },
+      {
+        "model": "GLM 5.3 Flash",
+        "vendor": "Zhipu AI",
+        "score": 50.0,
+        "coverage": 0,
+        "dims": {
+          "agent": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "intel": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "usage": {
+            "rank": 3,
+            "score": 90.0,
+            "value": 13.5
+          },
+          "zh": {
+            "rank": 6,
+            "score": 75.0,
+            "value": 47.18
+          }
+        },
+        "overall_rank": 15,
+        "rank": 11
+      },
+      {
+        "model": "Hy4 flash",
+        "vendor": "Tencent",
+        "score": 50.0,
+        "coverage": 0,
+        "dims": {
+          "agent": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "intel": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "usage": {
+            "rank": 9,
+            "score": 60.0,
+            "value": 6.9
+          },
+          "zh": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          }
+        },
+        "overall_rank": 17,
+        "rank": 12
+      },
+      {
+        "model": "LongCat 2.5 Preview",
+        "vendor": "ByteDance",
+        "score": 50.0,
+        "coverage": 0,
+        "dims": {
+          "agent": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "intel": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "usage": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "zh": {
+            "rank": 14,
+            "score": 35.0,
+            "value": 39.59
+          }
+        },
+        "overall_rank": 18,
+        "rank": 13
+      },
+      {
+        "model": "MiMo V2.6 Flash",
+        "vendor": "Xiaomi",
+        "score": 50.0,
+        "coverage": 0,
+        "dims": {
+          "agent": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "intel": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "usage": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "zh": {
+            "rank": 15,
+            "score": 30.0,
+            "value": 36.4
+          }
+        },
+        "overall_rank": 19,
+        "rank": 14
+      },
+      {
+        "model": "MiMo V2.6 Pro",
+        "vendor": "Xiaomi",
+        "score": 50.0,
+        "coverage": 0,
+        "dims": {
+          "agent": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "intel": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "usage": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "zh": {
+            "rank": 17,
+            "score": 20.0,
+            "value": 34.57
+          }
+        },
+        "overall_rank": 20,
+        "rank": 15
+      },
+      {
+        "model": "MiniMax",
+        "vendor": "MiniMax",
+        "score": 50.0,
+        "coverage": 0,
+        "dims": {
+          "agent": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "intel": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "usage": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "zh": {
+            "rank": 10,
+            "score": 55.0,
+            "value": 41.35
+          }
+        },
+        "overall_rank": 21,
+        "rank": 16
+      },
+      {
+        "model": "MiniMax M3",
+        "vendor": "MiniMax",
+        "score": 50.0,
+        "coverage": 0,
+        "dims": {
+          "agent": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "intel": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "usage": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "zh": {
+            "rank": 12,
+            "score": 45.0,
+            "value": 41.17
+          }
+        },
+        "overall_rank": 22,
+        "rank": 17
+      },
+      {
+        "model": "MiniMax M3.1 Flash",
+        "vendor": "MiniMax",
+        "score": 50.0,
+        "coverage": 0,
+        "dims": {
+          "agent": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "intel": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "usage": {
+            "rank": 10,
+            "score": 55.0,
+            "value": 4.0
+          },
+          "zh": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          }
+        },
+        "overall_rank": 23,
+        "rank": 18
+      },
+      {
+        "model": "Qwen3.8 Flash",
+        "vendor": "Alibaba",
+        "score": 50.0,
+        "coverage": 0,
+        "dims": {
+          "agent": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "intel": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "usage": {
+            "rank": null,
+            "score": 50,
+            "value": null
+          },
+          "zh": {
+            "rank": 13,
+            "score": 40.0,
+            "value": 39.81
+          }
+        },
+        "overall_rank": 25,
+        "rank": 19
+      }
+    ]
+  }
 }
