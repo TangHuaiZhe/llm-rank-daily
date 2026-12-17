@@ -2,4 +2,5 @@ raw/
 site/
 __pycache__/
 .venv/
-.DS_Storelogs/
+.DS_Store
+logs/

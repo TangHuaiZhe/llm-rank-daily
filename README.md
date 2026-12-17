@@ -9,6 +9,7 @@
 ## 页面
 
 - `index.html`：今日综合排名（每行带厂商图标）+ 国产模型榜 + 数据源状态与榜单链接 + 算法说明
+- `coding.html`：Coding 专榜（LLMBenchmark Coding Index，六项 coding 评测合成），全模型 101 行 + 国产子表，与综合榜口径分开
 - `history.html`：每日快照与近期综合分趋势
 
 ## 参与合成的榜单

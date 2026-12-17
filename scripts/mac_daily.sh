@@ -14,13 +14,14 @@ echo "=== $(TZ=Asia/Shanghai date '+%F %T') 开始抓取 RUN_DATE=$RUN_DATE"
 
 ./.venv/bin/python scripts/fetch.py
 ./.venv/bin/python scripts/compute.py
+./.venv/bin/python scripts/fetch_coding.py
 
-if [[ ! -f "data/$RUN_DATE.json" ]]; then
-  echo "致命：data/$RUN_DATE.json 未生成" >&2
+if [[ ! -f "data/$RUN_DATE.json" || ! -f "data/coding/$RUN_DATE.json" ]]; then
+  echo "致命：当日主榜或 coding 快照未生成" >&2
   exit 1
 fi
 
-git add "data/$RUN_DATE.json"
+git add "data/$RUN_DATE.json" "data/coding/$RUN_DATE.json"
 
 if git diff --cached --quiet; then
   echo "快照无变化，跳过提交"

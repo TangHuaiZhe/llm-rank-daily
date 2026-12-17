@@ -265,7 +265,7 @@ def render_index(today: dict, prev: dict | None) -> str:
 </head><body><div class="wrap">
 <div class="masthead">
   <div><h1>大模型能力日报</h1><p class="sub">{today['date']} · 数据抓取 {gen}</p></div>
-  <p class="sub"><a href="history.html" style="color:inherit">历史趋势 →</a></p>
+  <p class="sub"><a href="coding.html" style="color:inherit">Coding 榜 →</a> · <a href="history.html" style="color:inherit">历史趋势 →</a></p>
 </div>
 
 <div class="pills">{board_pills(today)}</div>
@@ -294,6 +294,97 @@ def render_index(today: dict, prev: dict | None) -> str:
 <footer>
   <p>数据来源：LMArena 智能体竞技场（经第三方镜像）、Artificial Analysis 智能指数（经第三方镜像）两项能力榜等权计分；OpenRouter 真实用量、SuperCLUE 中文综合为参考项，不计分。各站数据更新时间不同，以页面标注为准；本页仅为公开数据的聚合复算，不构成任何评测结论。</p>
   <p>每日北京时间 07:50 在本机抓取各榜并推送当日快照，随后由 GitHub Actions 构建并发布本页，08:30 推送当日摘要。</p>
+</footer>
+</div></body></html>"""
+
+
+DOMESTIC = {"DeepSeek", "ByteDance", "Zhipu AI", "Alibaba", "Moonshot AI", "Tencent",
+           "MiniMax", "Baidu", "StepFun", "Xiaomi", "InclusionAI"}
+CODING_COLS = [("tb4", "TB4"), ("vibe", "Vibe"), ("swe", "SWE"), ("livebench", "LiveBench"),
+               ("frontiercode", "Frontier"), ("webdev", "WebDev")]
+
+
+def _fmt(v, suffix=""):
+    if v is None:
+        return '<span class="dim-dash">—</span>'
+    return f"{v:g}{suffix}"
+
+
+def coding_row(r: dict) -> str:
+    dims = r.get("dims") or {}
+    cells = []
+    for key, _ in CODING_COLS:
+        v = dims.get(key)
+        suffix = "%" if key != "webdev" and v is not None else ""
+        cells.append(f'<td class="{"dim-dash" if v is None else ""}">{_fmt(v, suffix)}</td>')
+    tag = '<span class="pill" style="padding:0 6px;font-size:11px">国产</span>' if r["vendor"] in DOMESTIC else ""
+    return (
+        f'<tr><td>{r["rank"]}</td>'
+        f'<td class="model"><span class="mrow">{vendor_badge(r["vendor"])}<b>{r["model"]}</b>'
+        f'<span class="vendor">{r["vendor"]}</span>{tag}</span></td>'
+        f'<td><b>{r["index"]:.1f}</b></td>{"".join(cells)}</tr>'
+    )
+
+
+def coding_page(day: dict) -> str:
+    items = day.get("items") or []
+    gen = day.get("generated_at", "").replace("T", " ").replace("+00:00", " UTC")
+    stale = day.get("stale")
+    stale_txt = f'该源本次抓取失败，沿用 {day.get("stale_from") or ""} 的数据。' if stale else ""
+    if not items:
+        return ""
+    head = "".join(f"<th>{label}</th>" for _, label in CODING_COLS)
+    rows = "".join(coding_row(r) for r in items)
+    dom = sorted([r for r in items if r["vendor"] in DOMESTIC], key=lambda r: -r["index"])
+    dom_rows = "".join(coding_row(r) for r in dom)
+
+    top = items[0]
+    second = items[1] if len(items) > 1 else None
+    gap = f"，领先第 2 名 {top['index'] - second['index']:.1f} 分" if second else ""
+    dom_top = dom[0] if dom else None
+    dom_line = (f'国产最高是 <b>{dom_top["model"]}</b>（{dom_top["vendor"]}），指数 {dom_top["index"]:.1f}，'
+                f'全榜第 {dom_top["rank"]} 位；共 {len(dom)} 个国产模型在榜。' if dom_top else "本期无国产模型在榜。")
+
+    return f"""<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coding 榜 · {day['date']}</title>
+<meta name="description" content="按 coding 能力单独排的模型榜，覆盖国际与国产模型">
+<link rel="stylesheet" href="assets/style.css">
+</head><body><div class="wrap">
+<div class="masthead">
+  <div><h1>Coding 榜</h1><p class="sub">{day['date']} · 数据读取 {gen}</p></div>
+  <p class="sub"><a href="index.html" style="color:inherit">← 综合榜</a> · <a href="history.html" style="color:inherit">历史趋势 →</a></p>
+</div>
+
+<h2>要点</h2>
+<ul class="key">
+  <li>Coding 指数第一是 <b>{top['model']}</b>（{top['vendor']}），{top['index']:.1f} 分{gap}。</li>
+  <li>{dom_line}</li>
+  <li>本榜只看写代码相关的实测（终端任务、端到端生成、SWE、LiveBench、FrontierCode、前端盲测），与首页综合榜口径不同，分数不可互换比较。</li>
+</ul>
+
+<h2>Coding 排名</h2>
+<table>
+<thead><tr><th>#</th><th class="model">模型</th><th>Index</th>{head}</tr></thead>
+<tbody>{rows}</tbody>
+</table>
+<p class="note">未测项显示「—」，不补分、不估算；行数即该榜当期有评分记录的全部模型（{len(items)} 个）。{stale_txt}</p>
+
+<h2>国产模型</h2>
+<table>
+<thead><tr><th>#</th><th class="model">模型</th><th>Index</th>{head}</tr></thead>
+<tbody>{dom_rows}</tbody>
+</table>
+<p class="note">国产口径同首页国产榜（DeepSeek、字节、智谱、阿里、月之暗面、腾讯、MiniMax、百度、阶跃、小米、无问芯穹）；上表按 Index 降序，「#」列仍是全榜位次。</p>
+
+<h2>口径与来源</h2>
+<p class="note">Index 为 LLMBenchmark.ai 的 Coding Index：由 Terminal-Bench 4、Vibe Code Bench、SWE-bench (Vals)、LiveBench Coding、FrontierCode、WebDev Arena 六项 coding 评测加权得到，第三方已算好的指数，本页直接引用，不做二次加权或重算。该站每日刷新，本页每日 07:50 在本机抓取一次。</p>
+<p class="note">数据源：<a href="https://llmbenchmark.ai/rankings/vibe-coding" target="_blank" rel="noopener">llmbenchmark.ai/rankings/vibe-coding</a></p>
+
+<footer>
+  <p>本页为 coding 专项榜，与首页「大模型能力日报」的综合榜（LMArena 智能体竞技场 + AA 智能指数）分属不同口径：综合榜衡量整体能力面，本页只看 coding 实测表现，两者不可互相替代。</p>
+  <p>每日北京时间 07:50 在本机抓取，GitHub Actions 构建发布。</p>
 </footer>
 </div></body></html>"""
 
@@ -391,6 +482,19 @@ def main() -> int:
         fh.write(render_index(today, prev))
     with open(os.path.join(SITE, "history.html"), "w", encoding="utf-8") as fh:
         fh.write(render_history(days))
+
+    coding_dir = os.path.join(ROOT, "data", "coding")
+    coding_day = None
+    if os.path.isdir(coding_dir):
+        for fn in sorted(os.listdir(coding_dir)):
+            if fn.endswith(".json"):
+                try:
+                    coding_day = json.load(open(os.path.join(coding_dir, fn), encoding="utf-8"))
+                except Exception as exc:  # noqa: BLE001
+                    print(f"[warn] 跳过损坏的 coding 快照 {fn}: {exc}")
+    if coding_day and coding_day.get("items"):
+        with open(os.path.join(SITE, "coding.html"), "w", encoding="utf-8") as fh:
+            fh.write(coding_page(coding_day))
     with open(os.path.join(SITE, "data.json"), "w", encoding="utf-8") as fh:
         json.dump({"date": today["date"], "ranking": today["ranking"], "boards": {
             k: {"ok": v["ok"], "stale": v["stale"], "source": v["source"], "via": v["via"]}
