@@ -1,0 +1,1585 @@
+{
+  "date": "2026-12-27",
+  "generated_at": "2026-12-26T23:50:21+00:00",
+  "ok": true,
+  "stale": false,
+  "source": "https://llmbenchmark.ai/rankings/vibe-coding",
+  "via": "mirror",
+  "items": [
+    {
+      "rank": 1,
+      "model": "GPT-6.3 Astra",
+      "vendor": "OpenAI",
+      "index": 90.3,
+      "dims": {
+        "tb4": 68.7,
+        "vibe": 85.2,
+        "swe": null,
+        "livebench": 88.6,
+        "frontiercode": null,
+        "webdev": 1938.0
+      },
+      "price_out": 40.0
+    },
+    {
+      "rank": 2,
+      "model": "Claude Opus 5.6",
+      "vendor": "Anthropic",
+      "index": 86.0,
+      "dims": {
+        "tb4": null,
+        "vibe": 80.5,
+        "swe": null,
+        "livebench": 88.5,
+        "frontiercode": null,
+        "webdev": 1853.0
+      },
+      "price_out": 20.0
+    },
+    {
+      "rank": 3,
+      "model": "Claude Sonnet 5.6",
+      "vendor": "Anthropic",
+      "index": 85.4,
+      "dims": {
+        "tb4": null,
+        "vibe": 83.3,
+        "swe": null,
+        "livebench": 88.1,
+        "frontiercode": null,
+        "webdev": null
+      },
+      "price_out": 10.0
+    },
+    {
+      "rank": 4,
+      "model": "Claude Fable 5.2",
+      "vendor": "Anthropic",
+      "index": 84.4,
+      "dims": {
+        "tb4": 65.2,
+        "vibe": 83.5,
+        "swe": null,
+        "livebench": 79.2,
+        "frontiercode": null,
+        "webdev": 1815.0
+      },
+      "price_out": 40.0
+    },
+    {
+      "rank": 5,
+      "model": "Claude Opus 5.5",
+      "vendor": "Anthropic",
+      "index": 83.3,
+      "dims": {
+        "tb4": 65.2,
+        "vibe": 78.5,
+        "swe": null,
+        "livebench": 79.3,
+        "frontiercode": 54.6,
+        "webdev": 1820.0
+      },
+      "price_out": 20.0
+    },
+    {
+      "rank": 6,
+      "model": "GPT-6.2 Astra",
+      "vendor": "OpenAI",
+      "index": 81.9,
+      "dims": {
+        "tb4": 63.1,
+        "vibe": 78.6,
+        "swe": null,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1779.0
+      },
+      "price_out": 40.0
+    },
+    {
+      "rank": 7,
+      "model": "Gemini 4 Carbon",
+      "vendor": "Google",
+      "index": 81.0,
+      "dims": {
+        "tb4": 63.1,
+        "vibe": 75.8,
+        "swe": null,
+        "livebench": 83.3,
+        "frontiercode": null,
+        "webdev": 1758.0
+      },
+      "price_out": 20.0
+    },
+    {
+      "rank": 8,
+      "model": "Gemini 4 Neon",
+      "vendor": "Google",
+      "index": 80.7,
+      "dims": {
+        "tb4": 61.6,
+        "vibe": 80.2,
+        "swe": null,
+        "livebench": 79.0,
+        "frontiercode": null,
+        "webdev": 1762.0
+      },
+      "price_out": 15.0
+    },
+    {
+      "rank": 9,
+      "model": "Claude Sonnet 5.5",
+      "vendor": "Anthropic",
+      "index": 80.0,
+      "dims": {
+        "tb4": 64.1,
+        "vibe": 80.9,
+        "swe": null,
+        "livebench": 68.7,
+        "frontiercode": 52.1,
+        "webdev": 1771.0
+      },
+      "price_out": 10.0
+    },
+    {
+      "rank": 10,
+      "model": "GPT-6 Astra",
+      "vendor": "OpenAI",
+      "index": 79.6,
+      "dims": {
+        "tb4": 59.6,
+        "vibe": 77.5,
+        "swe": null,
+        "livebench": null,
+        "frontiercode": 53.3,
+        "webdev": 1766.0
+      },
+      "price_out": 50.0
+    },
+    {
+      "rank": 11,
+      "model": "GPT-6.2 Sol",
+      "vendor": "OpenAI",
+      "index": 79.6,
+      "dims": {
+        "tb4": 60.6,
+        "vibe": 79.5,
+        "swe": null,
+        "livebench": 77.8,
+        "frontiercode": null,
+        "webdev": 1756.0
+      },
+      "price_out": 10.0
+    },
+    {
+      "rank": 12,
+      "model": "Claude Fable 5.1",
+      "vendor": "Anthropic",
+      "index": 78.0,
+      "dims": {
+        "tb4": 58.1,
+        "vibe": 78.7,
+        "swe": null,
+        "livebench": null,
+        "frontiercode": 50.9,
+        "webdev": 1742.0
+      },
+      "price_out": 50.0
+    },
+    {
+      "rank": 13,
+      "model": "Claude Opus 5",
+      "vendor": "Anthropic",
+      "index": 77.4,
+      "dims": {
+        "tb4": 53.5,
+        "vibe": 70.4,
+        "swe": 97.0,
+        "livebench": null,
+        "frontiercode": 53.4,
+        "webdev": 1692.0
+      },
+      "price_out": 25.0
+    },
+    {
+      "rank": 14,
+      "model": "Gemini Helium",
+      "vendor": "Google",
+      "index": 75.5,
+      "dims": {
+        "tb4": null,
+        "vibe": 74.9,
+        "swe": null,
+        "livebench": 73.8,
+        "frontiercode": null,
+        "webdev": 1756.0
+      },
+      "price_out": 7.5
+    },
+    {
+      "rank": 15,
+      "model": "GPT-6.1 Sol",
+      "vendor": "OpenAI",
+      "index": 75.5,
+      "dims": {
+        "tb4": 55.0,
+        "vibe": 75.1,
+        "swe": null,
+        "livebench": null,
+        "frontiercode": 50.2,
+        "webdev": 1750.0
+      },
+      "price_out": 10.0
+    },
+    {
+      "rank": 16,
+      "model": "Gemini 4 Argon",
+      "vendor": "Google",
+      "index": 74.5,
+      "dims": {
+        "tb4": 57.6,
+        "vibe": 75.4,
+        "swe": null,
+        "livebench": null,
+        "frontiercode": 47.5,
+        "webdev": 1684.0
+      },
+      "price_out": 20.0
+    },
+    {
+      "rank": 17,
+      "model": "Qwen3.8 27B",
+      "vendor": "Qwen",
+      "index": 73.9,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 86.0,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1591.0
+      },
+      "price_out": 2.55
+    },
+    {
+      "rank": 18,
+      "model": "Claude Fable 5",
+      "vendor": "Anthropic",
+      "index": 72.4,
+      "dims": {
+        "tb4": 41.4,
+        "vibe": 75.3,
+        "swe": 95.0,
+        "livebench": null,
+        "frontiercode": 53.5,
+        "webdev": 1625.0
+      },
+      "price_out": 50.0
+    },
+    {
+      "rank": 19,
+      "model": "Gemini 4 Hydrogen",
+      "vendor": "Google",
+      "index": 72.3,
+      "dims": {
+        "tb4": 54.0,
+        "vibe": 76.2,
+        "swe": null,
+        "livebench": 68.6,
+        "frontiercode": null,
+        "webdev": 1697.0
+      },
+      "price_out": 7.5
+    },
+    {
+      "rank": 20,
+      "model": "GPT-6.1 Terra",
+      "vendor": "OpenAI",
+      "index": 71.9,
+      "dims": {
+        "tb4": 49.5,
+        "vibe": 75.5,
+        "swe": null,
+        "livebench": 77.7,
+        "frontiercode": null,
+        "webdev": 1694.0
+      },
+      "price_out": 5.0
+    },
+    {
+      "rank": 21,
+      "model": "Kimi K3.1 Pro",
+      "vendor": "Moonshot AI",
+      "index": 71.5,
+      "dims": {
+        "tb4": 63.6,
+        "vibe": 71.5,
+        "swe": null,
+        "livebench": 51.0,
+        "frontiercode": null,
+        "webdev": 1682.0
+      },
+      "price_out": 10.0
+    },
+    {
+      "rank": 22,
+      "model": "DeepSeek V4.1 Flash 1214",
+      "vendor": "DeepSeek",
+      "index": 70.7,
+      "dims": {
+        "tb4": null,
+        "vibe": 72.9,
+        "swe": null,
+        "livebench": 67.3,
+        "frontiercode": null,
+        "webdev": 1701.0
+      },
+      "price_out": 0.4
+    },
+    {
+      "rank": 23,
+      "model": "Mistral 5 Flash",
+      "vendor": "Mistral AI",
+      "index": 68.7,
+      "dims": {
+        "tb4": null,
+        "vibe": 72.3,
+        "swe": null,
+        "livebench": 66.3,
+        "frontiercode": null,
+        "webdev": 1657.0
+      },
+      "price_out": 0.3
+    },
+    {
+      "rank": 24,
+      "model": "Muse Spark 1.1",
+      "vendor": "Meta",
+      "index": 68.7,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 82.0,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1541.0
+      },
+      "price_out": 4.25
+    },
+    {
+      "rank": 25,
+      "model": "GPT-5.6 Sol",
+      "vendor": "OpenAI",
+      "index": 67.6,
+      "dims": {
+        "tb4": 37.9,
+        "vibe": null,
+        "swe": 96.2,
+        "livebench": null,
+        "frontiercode": 47.5,
+        "webdev": 1615.0
+      },
+      "price_out": 30.0
+    },
+    {
+      "rank": 26,
+      "model": "GPT-6 Sol",
+      "vendor": "OpenAI",
+      "index": 67.5,
+      "dims": {
+        "tb4": 44.4,
+        "vibe": 71.6,
+        "swe": null,
+        "livebench": null,
+        "frontiercode": 49.3,
+        "webdev": 1674.0
+      },
+      "price_out": 10.0
+    },
+    {
+      "rank": 27,
+      "model": "MiniMax M4",
+      "vendor": "MiniMax",
+      "index": 67.0,
+      "dims": {
+        "tb4": 45.0,
+        "vibe": 76.4,
+        "swe": null,
+        "livebench": 60.2,
+        "frontiercode": null,
+        "webdev": 1732.0
+      },
+      "price_out": 3.1
+    },
+    {
+      "rank": 28,
+      "model": "GPT-5.5",
+      "vendor": "OpenAI",
+      "index": 66.9,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 82.6,
+        "livebench": null,
+        "frontiercode": 43.0,
+        "webdev": 1512.0
+      },
+      "price_out": 30.0
+    },
+    {
+      "rank": 29,
+      "model": "Muse Wonder",
+      "vendor": "Meta",
+      "index": 65.9,
+      "dims": {
+        "tb4": 49.5,
+        "vibe": 67.1,
+        "swe": null,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1644.0
+      },
+      "price_out": 20.0
+    },
+    {
+      "rank": 30,
+      "model": "Claude Opus 4.7",
+      "vendor": "Anthropic",
+      "index": 65.8,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 82.0,
+        "livebench": null,
+        "frontiercode": 38.5,
+        "webdev": 1557.0
+      },
+      "price_out": 25.0
+    },
+    {
+      "rank": 31,
+      "model": "Mistral 5 Nano",
+      "vendor": "Mistral AI",
+      "index": 65.8,
+      "dims": {
+        "tb4": null,
+        "vibe": 72.9,
+        "swe": null,
+        "livebench": 61.5,
+        "frontiercode": null,
+        "webdev": 1607.0
+      },
+      "price_out": 0.15
+    },
+    {
+      "rank": 32,
+      "model": "GLM 5.3",
+      "vendor": "Z.ai",
+      "index": 65.6,
+      "dims": {
+        "tb4": 38.9,
+        "vibe": 66.3,
+        "swe": 95.4,
+        "livebench": null,
+        "frontiercode": 40.1,
+        "webdev": 1620.0
+      },
+      "price_out": 4.4
+    },
+    {
+      "rank": 33,
+      "model": "Qwen4 Max",
+      "vendor": "Qwen",
+      "index": 65.3,
+      "dims": {
+        "tb4": 48.5,
+        "vibe": 74.0,
+        "swe": null,
+        "livebench": 47.1,
+        "frontiercode": null,
+        "webdev": 1736.0
+      },
+      "price_out": 4.275
+    },
+    {
+      "rank": 34,
+      "model": "Qwen3.8 Max (0902)",
+      "vendor": "Qwen",
+      "index": 64.8,
+      "dims": {
+        "tb4": 38.9,
+        "vibe": 64.2,
+        "swe": 85.6,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1671.0
+      },
+      "price_out": 6.0
+    },
+    {
+      "rank": 35,
+      "model": "Claude Haiku 5.5",
+      "vendor": "Anthropic",
+      "index": 63.6,
+      "dims": {
+        "tb4": 36.4,
+        "vibe": 76.6,
+        "swe": null,
+        "livebench": 68.8,
+        "frontiercode": 46.4,
+        "webdev": 1595.0
+      },
+      "price_out": 0.5
+    },
+    {
+      "rank": 36,
+      "model": "Muse Ember 1.1",
+      "vendor": "Meta",
+      "index": 63.6,
+      "dims": {
+        "tb4": 46.0,
+        "vibe": 70.9,
+        "swe": null,
+        "livebench": 56.8,
+        "frontiercode": null,
+        "webdev": 1652.0
+      },
+      "price_out": 0.35
+    },
+    {
+      "rank": 37,
+      "model": "GLM 5.1",
+      "vendor": "Z.ai",
+      "index": 63.5,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 76.4,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1509.0
+      },
+      "price_out": 4.0
+    },
+    {
+      "rank": 38,
+      "model": "Kimi K2.6",
+      "vendor": "Moonshot AI",
+      "index": 63.4,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 76.2,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1509.0
+      },
+      "price_out": 4.0
+    },
+    {
+      "rank": 39,
+      "model": "Claude Opus 4.5",
+      "vendor": "Anthropic",
+      "index": 62.7,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 76.4,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1494.0
+      },
+      "price_out": 25.0
+    },
+    {
+      "rank": 40,
+      "model": "GPT-5.4",
+      "vendor": "OpenAI",
+      "index": 61.9,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 78.2,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1462.0
+      },
+      "price_out": 15.0
+    },
+    {
+      "rank": 41,
+      "model": "Amazon Ergo",
+      "vendor": "Amazon",
+      "index": 61.8,
+      "dims": {
+        "tb4": 42.9,
+        "vibe": 66.0,
+        "swe": null,
+        "livebench": 65.6,
+        "frontiercode": null,
+        "webdev": 1614.0
+      },
+      "price_out": 3.0
+    },
+    {
+      "rank": 42,
+      "model": "Gemini 3.6 Flash",
+      "vendor": "Google",
+      "index": 61.8,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 79.6,
+        "livebench": null,
+        "frontiercode": 34.4,
+        "webdev": 1538.0
+      },
+      "price_out": 3.75
+    },
+    {
+      "rank": 43,
+      "model": "GLM 5.4",
+      "vendor": "Z.ai",
+      "index": 61.3,
+      "dims": {
+        "tb4": 41.9,
+        "vibe": 64.1,
+        "swe": null,
+        "livebench": 60.4,
+        "frontiercode": null,
+        "webdev": 1692.0
+      },
+      "price_out": 4.4
+    },
+    {
+      "rank": 44,
+      "model": "Hy4",
+      "vendor": "Tencent",
+      "index": 60.7,
+      "dims": {
+        "tb4": 39.4,
+        "vibe": 68.9,
+        "swe": null,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1652.0
+      },
+      "price_out": 1.2505
+    },
+    {
+      "rank": 45,
+      "model": "GLM 5.2",
+      "vendor": "Z.ai",
+      "index": 59.8,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 82.8,
+        "livebench": null,
+        "frontiercode": 24.5,
+        "webdev": 1608.0
+      },
+      "price_out": 4.4
+    },
+    {
+      "rank": 46,
+      "model": "DeepSeek V4.1 Flash 1017",
+      "vendor": "DeepSeek",
+      "index": 59.5,
+      "dims": {
+        "tb4": 31.8,
+        "vibe": 74.6,
+        "swe": null,
+        "livebench": 64.1,
+        "frontiercode": null,
+        "webdev": 1657.0
+      },
+      "price_out": 0.588
+    },
+    {
+      "rank": 47,
+      "model": "Qwen3.7 Max",
+      "vendor": "Qwen",
+      "index": 59.4,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 68.8,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1516.0
+      },
+      "price_out": 4.425
+    },
+    {
+      "rank": 48,
+      "model": "Kimi K3",
+      "vendor": "Moonshot AI",
+      "index": 59.0,
+      "dims": {
+        "tb4": 17.2,
+        "vibe": 68.5,
+        "swe": 93.4,
+        "livebench": null,
+        "frontiercode": 44.2,
+        "webdev": 1659.0
+      },
+      "price_out": 15.0
+    },
+    {
+      "rank": 49,
+      "model": "Qwen3.6 Plus",
+      "vendor": "Qwen",
+      "index": 59.0,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 73.4,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1462.0
+      },
+      "price_out": 1.95
+    },
+    {
+      "rank": 50,
+      "model": "GPT-5.3-Codex",
+      "vendor": "OpenAI",
+      "index": 58.6,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 78.0,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1406.0
+      },
+      "price_out": 14.0
+    },
+    {
+      "rank": 51,
+      "model": "Gemini 3.5 Flash Lite",
+      "vendor": "Google",
+      "index": 58.4,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 75.0,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1435.0
+      },
+      "price_out": 2.5
+    },
+    {
+      "rank": 52,
+      "model": "GPT-5.2",
+      "vendor": "OpenAI",
+      "index": 58.0,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 75.8,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1419.0
+      },
+      "price_out": 14.0
+    },
+    {
+      "rank": 53,
+      "model": "Muse Ember",
+      "vendor": "Meta",
+      "index": 57.6,
+      "dims": {
+        "tb4": 39.4,
+        "vibe": 64.0,
+        "swe": null,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": null
+      },
+      "price_out": 0.5
+    },
+    {
+      "rank": 54,
+      "model": "Claude Opus 4.6",
+      "vendor": "Anthropic",
+      "index": 57.1,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 78.2,
+        "livebench": null,
+        "frontiercode": 26.6,
+        "webdev": 1546.0
+      },
+      "price_out": 25.0
+    },
+    {
+      "rank": 55,
+      "model": "Grok 4.6",
+      "vendor": "xAI",
+      "index": 57.1,
+      "dims": {
+        "tb4": 17.2,
+        "vibe": null,
+        "swe": 95.6,
+        "livebench": null,
+        "frontiercode": 48.0,
+        "webdev": 1619.0
+      },
+      "price_out": 6.0
+    },
+    {
+      "rank": 56,
+      "model": "Claude Opus 4.8",
+      "vendor": "Anthropic",
+      "index": 56.7,
+      "dims": {
+        "tb4": 23.2,
+        "vibe": null,
+        "swe": 88.6,
+        "livebench": null,
+        "frontiercode": 46.5,
+        "webdev": 1556.0
+      },
+      "price_out": 25.0
+    },
+    {
+      "rank": 57,
+      "model": "Grok 4.7",
+      "vendor": "xAI",
+      "index": 56.7,
+      "dims": {
+        "tb4": 28.8,
+        "vibe": 69.1,
+        "swe": null,
+        "livebench": 50.3,
+        "frontiercode": 47.6,
+        "webdev": 1641.0
+      },
+      "price_out": 6.0
+    },
+    {
+      "rank": 58,
+      "model": "Kimi K2.7 Code",
+      "vendor": "Moonshot AI",
+      "index": 56.5,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 78.2,
+        "livebench": null,
+        "frontiercode": 30.1,
+        "webdev": 1475.0
+      },
+      "price_out": 4.0
+    },
+    {
+      "rank": 59,
+      "model": "GLM 5",
+      "vendor": "Z.ai",
+      "index": 56.3,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 71.4,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1435.0
+      },
+      "price_out": 2.395
+    },
+    {
+      "rank": 60,
+      "model": "MiniMax M2.7",
+      "vendor": "MiniMax",
+      "index": 55.6,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 73.8,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1398.0
+      },
+      "price_out": 1.8
+    },
+    {
+      "rank": 61,
+      "model": "Kimi K2.5",
+      "vendor": "Moonshot AI",
+      "index": 55.5,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 70.0,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1436.0
+      },
+      "price_out": 3.0
+    },
+    {
+      "rank": 62,
+      "model": "GPT-5.6 Terra",
+      "vendor": "OpenAI",
+      "index": 55.4,
+      "dims": {
+        "tb4": 22.7,
+        "vibe": null,
+        "swe": 95.4,
+        "livebench": null,
+        "frontiercode": 41.3,
+        "webdev": 1521.0
+      },
+      "price_out": 12.0
+    },
+    {
+      "rank": 63,
+      "model": "MiniMax M2.5",
+      "vendor": "MiniMax",
+      "index": 55.2,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 74.2,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1386.0
+      },
+      "price_out": 1.2
+    },
+    {
+      "rank": 64,
+      "model": "GLM 4.7",
+      "vendor": "Z.ai",
+      "index": 55.1,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 69.4,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1436.0
+      },
+      "price_out": 1.75
+    },
+    {
+      "rank": 65,
+      "model": "Claude Sonnet 4.6",
+      "vendor": "Anthropic",
+      "index": 54.6,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 77.4,
+        "livebench": null,
+        "frontiercode": 24.3,
+        "webdev": 1522.0
+      },
+      "price_out": 15.0
+    },
+    {
+      "rank": 66,
+      "model": "GPT-5",
+      "vendor": "OpenAI",
+      "index": 53.8,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 69.0,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1418.0
+      },
+      "price_out": 10.0
+    },
+    {
+      "rank": 67,
+      "model": "Gemini 3.8 Flash",
+      "vendor": "Google",
+      "index": 53.4,
+      "dims": {
+        "tb4": 19.7,
+        "vibe": 58.9,
+        "swe": 80.0,
+        "livebench": null,
+        "frontiercode": 41.2,
+        "webdev": 1585.0
+      },
+      "price_out": 3.75
+    },
+    {
+      "rank": 68,
+      "model": "GPT-5.1",
+      "vendor": "OpenAI",
+      "index": 53.2,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 69.8,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1397.0
+      },
+      "price_out": 10.0
+    },
+    {
+      "rank": 69,
+      "model": "Claude Sonnet 4.5",
+      "vendor": "Anthropic",
+      "index": 53.1,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 70.0,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1394.0
+      },
+      "price_out": 15.0
+    },
+    {
+      "rank": 70,
+      "model": "GLM 5.3 Flash",
+      "vendor": "Z.ai",
+      "index": 52.9,
+      "dims": {
+        "tb4": 37.4,
+        "vibe": 19.4,
+        "swe": 92.0,
+        "livebench": 63.4,
+        "frontiercode": 31.8,
+        "webdev": 1612.0
+      },
+      "price_out": 0.5
+    },
+    {
+      "rank": 71,
+      "model": "Mistral Large 4",
+      "vendor": "Mistral AI",
+      "index": 52.7,
+      "dims": {
+        "tb4": 27.8,
+        "vibe": 63.7,
+        "swe": null,
+        "livebench": 56.0,
+        "frontiercode": 39.4,
+        "webdev": 1572.0
+      },
+      "price_out": 2.1
+    },
+    {
+      "rank": 72,
+      "model": "Qwen4 35B A3B",
+      "vendor": "Qwen",
+      "index": 52.6,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": null,
+        "livebench": 53.1,
+        "frontiercode": null,
+        "webdev": 1564.0
+      },
+      "price_out": 0.36
+    },
+    {
+      "rank": 73,
+      "model": "DeepSeek V4 Pro 0813",
+      "vendor": "DeepSeek",
+      "index": 51.9,
+      "dims": {
+        "tb4": 14.1,
+        "vibe": 64.6,
+        "swe": 96.4,
+        "livebench": null,
+        "frontiercode": 28.5,
+        "webdev": 1582.0
+      },
+      "price_out": 3.96
+    },
+    {
+      "rank": 74,
+      "model": "Grok 4.3",
+      "vendor": "xAI",
+      "index": 51.8,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 71.4,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1358.0
+      },
+      "price_out": 2.5
+    },
+    {
+      "rank": 75,
+      "model": "GPT-5.2-Codex",
+      "vendor": "OpenAI",
+      "index": 51.4,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 72.4,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1339.0
+      },
+      "price_out": 14.0
+    },
+    {
+      "rank": 76,
+      "model": "MiMo-V2.6-Pro",
+      "vendor": "Xiaomi",
+      "index": 51.1,
+      "dims": {
+        "tb4": 31.3,
+        "vibe": 64.8,
+        "swe": null,
+        "livebench": 42.0,
+        "frontiercode": null,
+        "webdev": 1625.0
+      },
+      "price_out": 0.87
+    },
+    {
+      "rank": 77,
+      "model": "DeepSeek V4.1 Flash",
+      "vendor": "DeepSeek",
+      "index": 50.3,
+      "dims": {
+        "tb4": 19.7,
+        "vibe": 67.4,
+        "swe": null,
+        "livebench": null,
+        "frontiercode": 43.9,
+        "webdev": null
+      },
+      "price_out": 0.78
+    },
+    {
+      "rank": 78,
+      "model": "DeepSeek V3.2",
+      "vendor": "DeepSeek",
+      "index": 49.8,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 67.6,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1362.0
+      },
+      "price_out": 0.61
+    },
+    {
+      "rank": 79,
+      "model": "Inkling 2 Small",
+      "vendor": "Thinking Machines",
+      "index": 49.0,
+      "dims": {
+        "tb4": 12.6,
+        "vibe": 66.8,
+        "swe": null,
+        "livebench": 69.8,
+        "frontiercode": null,
+        "webdev": 1639.0
+      },
+      "price_out": 1.0
+    },
+    {
+      "rank": 80,
+      "model": "Gemini 3.7 Flash",
+      "vendor": "Google",
+      "index": 48.9,
+      "dims": {
+        "tb4": 12.1,
+        "vibe": null,
+        "swe": 80.8,
+        "livebench": null,
+        "frontiercode": 43.6,
+        "webdev": 1589.0
+      },
+      "price_out": 3.75
+    },
+    {
+      "rank": 81,
+      "model": "GPT-6 Luna",
+      "vendor": "OpenAI",
+      "index": 48.9,
+      "dims": {
+        "tb4": 13.6,
+        "vibe": 65.3,
+        "swe": null,
+        "livebench": 58.1,
+        "frontiercode": 42.4,
+        "webdev": 1581.0
+      },
+      "price_out": 0.5
+    },
+    {
+      "rank": 82,
+      "model": "GPT-5.6 Luna",
+      "vendor": "OpenAI",
+      "index": 48.6,
+      "dims": {
+        "tb4": 11.6,
+        "vibe": null,
+        "swe": 93.0,
+        "livebench": null,
+        "frontiercode": 39.8,
+        "webdev": 1520.0
+      },
+      "price_out": 1.2
+    },
+    {
+      "rank": 83,
+      "model": "MiniMax M3.1 Flash",
+      "vendor": "MiniMax",
+      "index": 47.7,
+      "dims": {
+        "tb4": 25.3,
+        "vibe": 57.3,
+        "swe": null,
+        "livebench": 53.7,
+        "frontiercode": null,
+        "webdev": 1582.0
+      },
+      "price_out": 0.6
+    },
+    {
+      "rank": 84,
+      "model": "Claude Haiku 4.5",
+      "vendor": "Anthropic",
+      "index": 47.4,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 66.6,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1330.0
+      },
+      "price_out": 5.0
+    },
+    {
+      "rank": 85,
+      "model": "Grok 4.5",
+      "vendor": "xAI",
+      "index": 47.2,
+      "dims": {
+        "tb4": 8.6,
+        "vibe": null,
+        "swe": 86.6,
+        "livebench": null,
+        "frontiercode": 42.4,
+        "webdev": 1553.0
+      },
+      "price_out": 6.0
+    },
+    {
+      "rank": 86,
+      "model": "MiMo-V2.6-Flash",
+      "vendor": "Xiaomi",
+      "index": 46.6,
+      "dims": {
+        "tb4": 24.2,
+        "vibe": 56.6,
+        "swe": null,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1636.0
+      },
+      "price_out": 0.28
+    },
+    {
+      "rank": 87,
+      "model": "Claude Sonnet 5",
+      "vendor": "Anthropic",
+      "index": 46.5,
+      "dims": {
+        "tb4": 10.6,
+        "vibe": null,
+        "swe": 79.6,
+        "livebench": null,
+        "frontiercode": 42.7,
+        "webdev": 1540.0
+      },
+      "price_out": 10.0
+    },
+    {
+      "rank": 88,
+      "model": "Ember-1",
+      "vendor": "Fireworks",
+      "index": 45.8,
+      "dims": {
+        "tb4": 20.7,
+        "vibe": 68.6,
+        "swe": null,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": null
+      },
+      "price_out": 15.0
+    },
+    {
+      "rank": 89,
+      "model": "Muse Spark 1.3",
+      "vendor": "Meta",
+      "index": 45.5,
+      "dims": {
+        "tb4": 10.6,
+        "vibe": 61.2,
+        "swe": null,
+        "livebench": 64.0,
+        "frontiercode": null,
+        "webdev": 1651.0
+      },
+      "price_out": 4.25
+    },
+    {
+      "rank": 90,
+      "model": "Nemotron 3 Ultra",
+      "vendor": "NVIDIA",
+      "index": 45.0,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 69.0,
+        "livebench": null,
+        "frontiercode": 13.6,
+        "webdev": null
+      },
+      "price_out": 2.2
+    },
+    {
+      "rank": 91,
+      "model": "Mistral Medium 3.5",
+      "vendor": "Mistral AI",
+      "index": 43.5,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 66.4,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1263.0
+      },
+      "price_out": 7.5
+    },
+    {
+      "rank": 92,
+      "model": "DeepSeek V4 Flash 0731",
+      "vendor": "DeepSeek",
+      "index": 43.4,
+      "dims": {
+        "tb4": 18.7,
+        "vibe": null,
+        "swe": 88.8,
+        "livebench": null,
+        "frontiercode": 18.8,
+        "webdev": null
+      },
+      "price_out": 0.27
+    },
+    {
+      "rank": 93,
+      "model": "Hy4 flash",
+      "vendor": "Tencent",
+      "index": 41.4,
+      "dims": {
+        "tb4": 15.2,
+        "vibe": 61.6,
+        "swe": null,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1578.0
+      },
+      "price_out": 0.2
+    },
+    {
+      "rank": 94,
+      "model": "Qwen3.5-Flash",
+      "vendor": "Qwen",
+      "index": 41.1,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 64.4,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1242.0
+      },
+      "price_out": 0.26
+    },
+    {
+      "rank": 95,
+      "model": "Gemini 3.1 Flash Lite Preview",
+      "vendor": "Google",
+      "index": 40.9,
+      "dims": {
+        "tb4": null,
+        "vibe": null,
+        "swe": 62.8,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1256.0
+      },
+      "price_out": 1.5
+    },
+    {
+      "rank": 96,
+      "model": "Muse Spark 1.2",
+      "vendor": "Meta",
+      "index": 39.5,
+      "dims": {
+        "tb4": 6.1,
+        "vibe": null,
+        "swe": 86.6,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1533.0
+      },
+      "price_out": 4.25
+    },
+    {
+      "rank": 97,
+      "model": "Inkling 2 Mini",
+      "vendor": "Thinking Machines",
+      "index": 37.0,
+      "dims": {
+        "tb4": 6.6,
+        "vibe": 58.0,
+        "swe": null,
+        "livebench": 46.4,
+        "frontiercode": null,
+        "webdev": 1559.0
+      },
+      "price_out": 0.27
+    },
+    {
+      "rank": 98,
+      "model": "Gemini 3.5 Flash",
+      "vendor": "Google",
+      "index": 36.2,
+      "dims": {
+        "tb4": 6.1,
+        "vibe": null,
+        "swe": 78.8,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1499.0
+      },
+      "price_out": 9.0
+    },
+    {
+      "rank": 99,
+      "model": "DeepSeek V4 Pro 0423",
+      "vendor": "DeepSeek",
+      "index": 35.3,
+      "dims": {
+        "tb4": 11.1,
+        "vibe": null,
+        "swe": 77.4,
+        "livebench": null,
+        "frontiercode": 17.6,
+        "webdev": 1449.0
+      },
+      "price_out": 2.832
+    },
+    {
+      "rank": 100,
+      "model": "Gemini 3.1 Pro Preview",
+      "vendor": "Google",
+      "index": 32.4,
+      "dims": {
+        "tb4": 2.5,
+        "vibe": null,
+        "swe": 78.8,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1447.0
+      },
+      "price_out": 12.0
+    },
+    {
+      "rank": 101,
+      "model": "GPT-5.4 Mini",
+      "vendor": "OpenAI",
+      "index": 32.1,
+      "dims": {
+        "tb4": 2.5,
+        "vibe": null,
+        "swe": 73.0,
+        "livebench": null,
+        "frontiercode": 27.0,
+        "webdev": 1398.0
+      },
+      "price_out": 4.5
+    },
+    {
+      "rank": 102,
+      "model": "Muse Spark Open",
+      "vendor": "Meta",
+      "index": 30.7,
+      "dims": {
+        "tb4": 6.6,
+        "vibe": 50.5,
+        "swe": null,
+        "livebench": null,
+        "frontiercode": null,
+        "webdev": 1521.0
+      },
+      "price_out": 4.25
+    },
+    {
+      "rank": 103,
+      "model": "MiniMax M3",
+      "vendor": "MiniMax",
+      "index": 29.3,
+      "dims": {
+        "tb4": 1.0,
+        "vibe": null,
+        "swe": 75.0,
+        "livebench": null,
+        "frontiercode": 14.7,
+        "webdev": 1484.0
+      },
+      "price_out": 1.2
+    },
+    {
+      "rank": 104,
+      "model": "Inkling",
+      "vendor": "Thinking Machines",
+      "index": 24.2,
+      "dims": {
+        "tb4": 0.5,
+        "vibe": 12.3,
+        "swe": 77.6,
+        "livebench": null,
+        "frontiercode": 14.0,
+        "webdev": 1415.0
+      },
+      "price_out": 5.0
+    },
+    {
+      "rank": 105,
+      "model": "Nemotron 3.5 Super VL",
+      "vendor": "NVIDIA",
+      "index": 9.4,
+      "dims": {
+        "tb4": 0.0,
+        "vibe": 3.0,
+        "swe": null,
+        "livebench": 33.7,
+        "frontiercode": null,
+        "webdev": null
+      },
+      "price_out": 0.5
+    }
+  ]
+}
